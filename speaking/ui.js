@@ -65,8 +65,9 @@
     el('tab-listen').setAttribute('aria-pressed',String(name.startsWith('listening')));
     el('tab-wide').setAttribute('aria-pressed',String(name.startsWith('extensive')));
     el('tab-speak').setAttribute('aria-pressed',String(name.startsWith('speaking')));
-    if(name!=='extensive')window.extensive?.pause();
-    else window.extensive?.show();
+    // With no 泛听 material, window.extensive is only the page element (named access), so check for the methods.
+    if(name!=='extensive')window.extensive?.pause?.();
+    else window.extensive?.show?.();
     if(name.endsWith('-shelf'))window.renderShelf?.(name);
     if(name!=='listening'){audio.pause();window.speechSynthesis?.cancel();}
     setListeningMediaSession(name==='listening');

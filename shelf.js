@@ -60,7 +60,7 @@
       if(current)tags.append(node('span','正在练','shelf-current'));
       const title=node('strong',w.title);title.lang='en';
       const by=node('span',[w.show,w.speaker].filter(Boolean).join(' · '),'shelf-by');
-      const sum=(current?window.extensive?.summary():null)||EXTENSIVE_SUMMARY[w.id]||{done:0,current:0,touched:false};
+      const sum=(current?window.extensive?.summary?.():null)||EXTENSIVE_SUMMARY[w.id]||{done:0,current:0,touched:false};
       const bar=node('progress');bar.max=n;bar.value=sum.done;
       const state=node('small',sum.done?'完成 '+sum.done+' / '+n+' 段':sum.touched?'练到第 '+(sum.current+1)+' 段':'尚未开始');
       text.append(tags,title,by,bar,state);

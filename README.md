@@ -1,190 +1,247 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
+  <img alt="English Learning Studio: learn English by ear and by voice, on the podcasts and videos you choose." src="docs/assets/banner-light.png">
+</picture>
 
-# English Learning Studio
+<p align="center">
+  <img alt="macOS 12+" src="https://img.shields.io/badge/macOS-12%2B-2b1d14?style=flat-square&logo=apple&logoColor=white">
+  <img alt="Offline first" src="https://img.shields.io/badge/offline%20first-whisper.cpp%20·%20llama.cpp-b07a55?style=flat-square">
+  <img alt="Native shell" src="https://img.shields.io/badge/shell-AppKit%20%2B%20WebKit-6b5546?style=flat-square">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-c8955f?style=flat-square">
+</p>
 
-**A native macOS workbench for learning English by ear and by voice.**
-Train on real podcasts and videos you choose, turn every word you missed into a lesson, and rehearse speaking with instant, per-sound feedback.
+<p align="center">
+  <a href="#why-it-exists">Why</a> ·
+  <a href="#three-ways-to-practise">Practice</a> ·
+  <a href="#how-it-teaches">How it teaches</a> ·
+  <a href="#highlights">Highlights</a> ·
+  <a href="#under-the-hood">Under the hood</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#中文简介">中文</a>
+</p>
 
-![macOS 12+](https://img.shields.io/badge/macOS-12%2B-000000?logo=apple&logoColor=white)
-![Objective-C](https://img.shields.io/badge/shell-Objective--C%20%2B%20WebKit-1f6feb)
-![JavaScript](https://img.shields.io/badge/engines-JavaScript-f7df1e?logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/analysis-Python-3776ab?logo=python&logoColor=white)
-![Offline first](https://img.shields.io/badge/offline-whisper.cpp%20%2B%20llama.cpp-2ea44f)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+<br>
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.png">
+  <img alt="Home: daily progress, a willow that grows one leaf per study day, and the material and scenario to continue" src="docs/assets/home-light.png">
+</picture>
 
----
+<p align="center"><sub>The home page. Every study day adds a leaf to the willow; a leaf's shade follows how much you practised that day.</sub></p>
 
 ## Why it exists
 
-Most listening apps hand you a transcript and a vocabulary list. You nod along, and the same fast speech still slips past you next week. Real progress comes from a narrower loop: **find the exact sounds you failed to catch, understand why, and hear them again until they land.** Speaking works the same way: you only improve what you can hear back and measure.
+Most listening apps hand you a transcript and a word list. You nod along, and the same fast speech slips past you again next week. Real progress comes from a narrower loop: **find the exact words you failed to catch, see why, and hear them again until they land.** Speaking works the same way: you improve what you can hear back and measure.
 
-English Learning Studio is built around that loop. You bring the material (a podcast, an interview, a lecture, a TV scene); the app cuts it into practice units, keeps a precise record of what you missed, and builds your notes from your own mistakes. The interface is in Simplified Chinese, written for Mandarin speakers learning English.
+English Learning Studio is built around that loop. You bring the material, a podcast, an interview, a lecture or a TV scene; the app turns it into practice, keeps an exact record of what you missed, and builds your notes from your own mistakes. The interface is in Simplified Chinese, for Mandarin speakers learning English.
 
 ## Three ways to practise
 
-| Module | What you do | What the app does for you |
-| --- | --- | --- |
-| **Intensive listening**<br>精听 | Listen to a long recording. Tap <kbd>Space</kbd> the moment you lose the thread. | Keeps word-level timestamps for every mark, turns marks into a dictation drill, compares what you typed with what was said, and works out where you got stuck. |
-| **Extensive listening**<br>泛听 | Work through a video in 30 to 60 second segments: listen blind, read, listen blind again. | Cuts the video at sentence boundaries, tracks each sentence, explains only the sentences and words you flagged, and marks a segment done after a clean blind pass. |
-| **Speaking**<br>口语 | Answer realistic questions from a scenario, with as much or as little help as you want. | Records and transcribes you on-device, scores pronunciation sound by sound, and asks a natural follow-up question based on what you actually said. |
+| | What you do | What the app does for you |
+| :-- | :-- | :-- |
+| **Intensive listening**<br><sub>精听</sub> | Listen to a long recording and tap <kbd>Space</kbd> the moment you lose the thread. | Turns every mark into a dictation drill on a word-level timeline, compares what you typed with what was said, and works out where you got stuck. |
+| **Extensive listening**<br><sub>泛听</sub> | Work through a video in 30 to 60 second segments: listen blind, read, listen blind again. | Cuts the video at sentence ends, tracks every sentence, and explains only the lines and words you flagged. |
+| **Speaking**<br><sub>口语</sub> | Answer realistic questions from a scenario, with as much or as little help as you want. | Transcribes you on-device, scores pronunciation sound by sound, and asks a follow-up about what you actually said. |
 
-A home screen ties the three together: effective practice time per module, a daily streak, and a willow tree that grows one leaf per study day, with the leaf's shade set by how much you did.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/review-dark.png">
+        <img alt="Dictation review: the sentence marked word by word against what was typed, with the reason each word was missed" src="docs/assets/review-light.png">
+      </picture>
+      <p align="center"><b>Dictation review</b><br><sub>Green was heard, red was heard as something else, and the app names the cause: a long word, a weak small word, a near-sound.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speaking-dark.png">
+        <img alt="Speaking practice: a question with an annotated spoken script, stress and pause marks, and hint levels" src="docs/assets/speaking-light.png">
+      </picture>
+      <p align="center"><b>Speaking practice</b><br><sub>A model answer written for the ear, with stress, pauses and pitch marked, and four levels of help you can fade.</sub></p>
+    </td>
+  </tr>
+</table>
 
-## How it follows the way listening and speaking are learned
+<p align="center"><sub>Screenshots use a short demo talk written for this page, so no third-party material appears.</sub></p>
 
-### 1. Notice the gap, then close it (intensive listening)
+## How it teaches
+
+### Notice the gap, then close it
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
 flowchart LR
     A[Listen to real speech] -->|Space when lost| B[Mark: exact word positions]
-    B --> C[Blind replay of the sentence]
+    B --> C[Blind replay]
     C --> D[Type what you heard]
-    D --> E[Reveal and compare word by word]
-    E --> F[Cause of the miss: unknown word,<br>linked or weak sounds, speed, mishearing]
-    F --> G[Your own vocabulary and grammar notes]
+    D --> E[Compare word by word]
+    E --> F[Cause of the miss]
+    F --> G[Notes built from your misses]
     G -.->|review| C
 ```
 
-- **You only mark what you noticed.** A mark means "I lost it here", nothing more. The app stores the word indices, so the record is exact.
-- **Dictation makes the gap concrete.** Typing what you heard turns a vague "I didn't get it" into a word-by-word comparison. The diagnosis comes from that comparison; you are never asked to classify your own mistake.
-- **Notes come from failures, not from lists.** Collocations, terms and grammar points are collected only from what you actually misheard, explained in the sentence they came from, and merged when several misses point to the same thing.
-- **Every word gets feedback.** After the reveal, correct words are marked as well as wrong ones, so progress is visible, not just errors.
+- **You only mark what you noticed.** A mark means "I lost it here". The app stores word indices, so the record is exact.
+- **Dictation makes the gap concrete.** Typing what you heard turns a vague "I didn't get it" into a word-by-word comparison, and the diagnosis comes from that comparison. You are never asked to classify your own mistake.
+- **Notes come from failures, not from lists.** Collocations, terms and grammar points are collected only from what you actually misheard, explained in the sentence they came from.
+- **Every word gets feedback.** Correct words are marked as well as wrong ones, so progress is visible, not just errors.
 
-### 2. Enough input, at the edge of your ability (extensive listening)
+### Enough input, at the edge of your ability
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
 flowchart LR
-    S[45-second segment] --> B1[Blind listen<br>Space on lost sentences]
-    B1 -->|sentences flagged| R[Read the text<br>meaning and new words for flagged lines only]
+    S[A 45-second segment] --> B1[Blind listen,<br>flag lost sentences]
+    B1 -->|flags| R[Read the text:<br>meaning and new words]
     R --> B2[Blind listen again]
     B2 -->|still flagged| R
-    B2 -->|a pass with no flags| D[Segment done ✓]
+    B2 -->|a clean pass| D[Segment done]
 ```
 
-- **Short enough to hold, long enough to matter.** Segments are 30 to 60 seconds (target 45), always cut at the end of a sentence; very long sentences are split at a clause.
-- **Blind first, text second, blind again.** Reading is a tool for the next listen, not the goal. A segment is finished only when one blind pass goes by with no flags, however many rounds that takes.
-- **Feedback at sentence level.** Each sentence shows a dot that turns green as it plays through without a flag, so a segment never ends with "nothing to show".
+- **Short enough to hold, long enough to matter.** Segments run 30 to 60 seconds and always end at a sentence; very long sentences are split at a clause.
+- **Blind first, text second, blind again.** Reading serves the next listen. A segment is finished only when one blind pass goes by with no flags, however many rounds that takes.
+- **Feedback per sentence.** A dot turns green as each sentence plays through without a flag.
 
-### 3. Rehearse, hear yourself, extend (speaking)
+### Rehearse, hear yourself, extend
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
 flowchart LR
-    Q[Question from a scenario] --> H[Choose support:<br>spoken script / outline / keywords / question only]
-    H --> Rec[Record your answer]
-    Rec --> T[On-device transcription]
-    Rec --> P[Pronunciation and prosody scores<br>per phoneme, per word]
-    T --> F[Follow-up question<br>about something you said]
-    P --> W[Practise single words until they pass]
+    Q[Question] --> H[Choose support:<br>script, outline, keywords or none]
+    H --> Rec[Record]
+    Rec --> T[On-device transcript]
+    Rec --> P[Scores per phoneme and word]
+    P --> W[Drill single words]
+    T --> F[Follow-up about what you said]
     F --> Rec
 ```
 
-- **Model answers written for the ear.** Each answer is a few short beats with stress (`*word*`), pauses (`/`) and pitch movement (`↗ ↘`) marked, plus a Chinese outline.
-- **Support you can fade.** Four hint levels, from the full annotated script down to the question alone, so the same question can be practised again with less help.
-- **Objective feedback.** Accuracy, fluency, prosody and completeness, per phoneme and per word, with what each weak sound was heard as. Click any word to see its full IPA, hear it, and drill it on its own.
-- **Extension, not memorisation.** After an answer, a follow-up asks about a specific thing you said, which trains you to keep talking beyond the prepared script.
+- **Model answers written for the ear,** in short beats with stress (`*word*`), pauses (`/`) and pitch (`↗ ↘`) marked.
+- **Support you can fade,** from the full annotated script down to the question alone.
+- **Objective feedback:** accuracy, fluency, prosody and completeness, per phoneme and per word. Click any word to see its IPA, hear it, and drill it on its own.
+- **Extension, not memorisation:** the follow-up asks about something specific you said, so you practise talking beyond the script.
 
 ## Highlights
 
-- **Bring your own material.** Content packs are plain folders of JavaScript data files: a podcast you love, a press conference, an interview in your field. No content is locked in.
-- **Offline first.** Transcription of your recordings (whisper.cpp) and follow-up questions (a small Qwen model on llama.cpp) run on your Mac. Cloud models are optional add-ons.
-- **Model-agnostic coaching.** Dictation analysis and sentence glosses go through one structured-output interface that works with either the OpenAI Responses API or the Anthropic Messages API, selected by which key is present.
-- **Requests that never block you.** Every typed attempt waits in one background queue for the coach, sent one at a time with the place on screen first. A busy model is waited out, a lost connection is retried after a growing pause, and the page stays usable while answers arrive.
-- **Your data stays yours.** Practice records live in macOS user defaults, recordings in Application Support, API keys in the Keychain. Nothing is written into the repository.
-- **A real Mac app.** Native window, toolbar tabs (<kbd>⌘1</kbd>–<kbd>⌘4</kbd>), keyboard-first controls, light and dark modes, and native controls on recent macOS.
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Bring your own material</b><br><sub>Content packs are plain folders of data files: a podcast you love, a press conference, an interview in your field.</sub></td>
+    <td width="33%" valign="top"><b>Offline first</b><br><sub>Transcription (whisper.cpp) and follow-up questions (a small Qwen model on llama.cpp) run on your Mac. Cloud models are optional.</sub></td>
+    <td width="33%" valign="top"><b>Model-agnostic coaching</b><br><sub>Dictation analysis uses one JSON schema with either the OpenAI Responses API or the Anthropic Messages API.</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Never blocked by the network</b><br><sub>Requests wait in one background queue, the item on screen first; a lost connection is retried after a growing pause.</sub></td>
+    <td valign="top"><b>Your data stays yours</b><br><sub>Practice and recordings stay on your Mac. Keys live in the Keychain, never in plain files.</sub></td>
+    <td valign="top"><b>A real Mac app</b><br><sub>Native window and toolbar, keyboard-first controls (<kbd>⌘1</kbd>–<kbd>⌘4</kbd>), light and dark modes.</sub></td>
+  </tr>
+</table>
 
 ## Under the hood
 
 ```mermaid
-flowchart TB
-    subgraph Shell["macOS shell · Objective-C (AppKit + WebKit + AVFoundation)"]
-        W[WKWebView] <-->|message handlers| N[Store · Recorder · Job runner]
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'14px'}}}%%
+flowchart LR
+    subgraph Packs[Content packs]
+        direction TB
+        LP[library/] --- EP[extensive/] --- SP[scenarios/]
     end
-    subgraph Engines["Engines · JavaScript (file:// , no framework)"]
-        L[Intensive listening] --- E[Extensive listening] --- S[Speaking] --- P[Progress and willow]
+    subgraph Engines[JavaScript engines]
+        direction TB
+        L[Intensive] --- E[Extensive] --- S[Speaking] --- P[Progress]
     end
-    subgraph Packs["Content packs · data files"]
-        LP[library/&lt;id&gt;] --- EP[extensive/&lt;id&gt;] --- SP[scenarios/&lt;id&gt;]
+    subgraph Shell[macOS shell · Objective-C]
+        direction TB
+        W[WKWebView] --- N[Store · Recorder · Jobs]
     end
-    subgraph Analysis["Analysis · Python (standard library only)"]
-        A1[analyze.py<br>transcribe · segment · score · follow up]
-        A2[listening_coach.py<br>dictation diagnosis · glosses]
+    subgraph Analysis[Analysis scripts]
+        direction TB
+        A1[analyze.py] --- A2[listening_coach.py]
     end
-    Packs --> Engines
-    Engines --> W
-    N -->|spawn| A1 & A2
-    A1 --> WC[whisper.cpp · Whisper base Q5_1]
-    A1 --> LC[llama.cpp · Qwen2.5-1.5B Q4_K_M]
-    A1 --> AZ[(Azure Speech<br>pronunciation assessment)]
-    A2 --> LLM[(OpenAI or Anthropic<br>structured JSON output)]
+    Packs --> Engines --> Shell --> Analysis
+    A1 --> WC[whisper.cpp]
+    A1 --> LC[llama.cpp · Qwen2.5-1.5B]
+    A1 --> AZ[(Azure Speech)]
+    A2 --> LLM[(OpenAI or Anthropic)]
 ```
 
 | Layer | Details |
-| --- | --- |
-| Native shell | `mac/Main.m`, `mac/Speaking.m`. A WKWebView hosts the engines; JavaScript talks to the native side through message handlers for storage, recording, and spawning analysis jobs. Recording uses AVFoundation. Built as a universal binary (arm64 + x86_64), ad-hoc signed, and installed with an atomic bundle swap so a failed build never breaks the installed app. |
-| Engines | `app.js` and `listening-*.js` (intensive), `extensive.js`, `speaking/ui.js`, `progress.js`, `willow.js`, `shelf.js`. One material and one scenario are loaded as globals; switching saves progress and reloads, which keeps every engine simple and stateless across packs. |
-| Word timing | Marks are stored as word indices into the pack's word list; snippets are played with padding on both sides because word timestamps tend to start late and end early. When your typing is compared with the original, words that match exactly are paired first, so one missed short word is not blamed on its neighbours. |
-| Speaking analysis | `speaking/analyze.py` decodes the recording to 16 kHz PCM, finds speech regions, transcribes on-device, then splits the take into pieces of 26 seconds or less for pronunciation assessment (scripted reading is cut at sentence ends and uses the script as reference; free speech is cut at silences). A heteronym table with IPA keeps words like *read*, *live* and *present* scored against the right pronunciation. |
-| Listening analysis | `speaking/listening_coach.py` sends dictation attempts and flagged sentences with a JSON schema, parses the structured answer, and reports a clear reason (missing key, account issue, format) when something fails. |
-| Content tools | `tools/segment_extensive.py` turns a word-level transcript into an extensive-listening pack. It is deterministic: the same inputs always give the same sentences and segments, so hand-written notes stay attached. |
+| :-- | :-- |
+| **Native shell** | `mac/Main.m`, `mac/Speaking.m`. A WKWebView hosts the engines; the page talks to the native side through message handlers for storage, recording and analysis jobs. Built as a universal binary, ad-hoc signed, and installed with an atomic bundle swap so a failed build never breaks the installed app. |
+| **Engines** | Framework-free JavaScript. One material and one scenario are loaded as globals; switching saves progress and reloads, which keeps every engine simple. |
+| **Word timing** | Marks are word indices. Clips are padded around their timestamps, which tend to start late and end early. Typed answers are aligned with exact matches first, so one missed short word is not blamed on its neighbours. |
+| **Speaking analysis** | `speaking/analyze.py` decodes to 16 kHz PCM, finds speech, transcribes on-device, and cuts takes into pieces of 26 seconds or less for pronunciation assessment: scripted reading at sentence ends with the script as reference, free speech at silences. A heteronym table with IPA keeps words like *read* and *live* scored against the right reading. |
+| **Listening analysis** | `speaking/listening_coach.py` sends dictation attempts and flagged sentences with a JSON schema and reports a clear reason (missing key, account issue, format) when something fails. |
+| **Content tools** | `tools/segment_extensive.py` turns a word-level transcript into an extensive-listening pack, deterministically: the same inputs always give the same sentences and segments. |
 
 ## Getting started
 
-1. **Requirements:** macOS 12 or later, Xcode command line tools, Node (optional, for script checks), Python 3.
-2. **Offline helpers and models.** Build `transcribe` (whisper.cpp) and `coach` (llama.cpp) into `speaking/bin/`, and put the Whisper and Qwen model files into `speaking/models/`. See [docs/setup.md](docs/setup.md).
-3. **Optional cloud keys** go into the Keychain, never into files:
-
-   ```bash
-   security add-generic-password -s app.englishlearningstudio.openai -a OPENAI_API_KEY -w
-   security add-generic-password -s app.englishlearningstudio.anthropic -a ANTHROPIC_API_KEY -w
-   security add-generic-password -s app.englishlearningstudio.azure-speech -a AZURE_SPEECH_KEY -w
-   security add-generic-password -s app.englishlearningstudio.azure-speech -a AZURE_SPEECH_REGION -w
-   ```
-
-   Without them, the app still runs: on-device transcription and follow-ups keep working, and the cloud steps are skipped.
-4. **Add content.** The repository ships one sample speaking scenario and no audio. Add at least one listening material you have the right to use; see [docs/content-packs.md](docs/content-packs.md).
-5. **Build and install:**
+1. **Requirements:** macOS 12 or later and the Xcode command line tools.
+2. **Offline helpers and models** go into `speaking/bin/` and `speaking/models/`. See [docs/setup.md](docs/setup.md).
+3. **Content:** the repository ships one sample speaking scenario and no audio. Add a listening material you have the right to use, following [docs/content-packs.md](docs/content-packs.md).
+4. **Build and install:**
 
    ```bash
    bash mac/build.sh --open
    ```
 
-## Project layout
+<details>
+<summary><b>Optional cloud keys</b></summary>
 
-```text
-index.html  style.css           page and styles
-boot.js  shelf.js               start-up loader, library pages
-app.js  listening-*.js          intensive listening
-extensive.js                    extensive listening
-speaking/ui.js  search.js       speaking
-speaking/analyze.py             on-device transcription, pronunciation assessment, follow-ups
-speaking/listening_coach.py     dictation diagnosis and glosses (OpenAI or Anthropic)
-progress.js  willow.js          daily progress and the willow
-mac/                            native shell, Info.plist, icon, build script
-library/  extensive/  scenarios/   content packs (one folder each)
-tools/segment_extensive.py      builds extensive-listening packs from a transcript
-docs/                           setup and content-pack reference
+<br>
+
+Keys go into the Keychain, never into files. Without them the app still runs: on-device transcription and follow-ups keep working, and the cloud steps are skipped.
+
+```bash
+security add-generic-password -s app.englishlearningstudio.openai -a OPENAI_API_KEY -w
+security add-generic-password -s app.englishlearningstudio.anthropic -a ANTHROPIC_API_KEY -w
+security add-generic-password -s app.englishlearningstudio.azure-speech -a AZURE_SPEECH_KEY -w
+security add-generic-password -s app.englishlearningstudio.azure-speech -a AZURE_SPEECH_REGION -w
 ```
 
-## Privacy
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
+
+<br>
+
+```text
+index.html  style.css            page and styles
+boot.js  shelf.js                start-up loader, library pages
+app.js  listening-*.js           intensive listening
+extensive.js                     extensive listening
+speaking/ui.js  search.js        speaking
+speaking/analyze.py              transcription, pronunciation assessment, follow-ups
+speaking/listening_coach.py      dictation diagnosis and glosses
+progress.js  willow.js           daily progress and the willow
+mac/                             native shell, Info.plist, icon, build script
+library/  extensive/  scenarios/ content packs, one folder each
+tools/segment_extensive.py       builds extensive-listening packs
+docs/                            setup, content-pack reference, images
+```
+
+</details>
+
+<details>
+<summary><b>Privacy</b></summary>
+
+<br>
 
 - Practice records, recordings and reviews stay on your Mac.
 - Pronunciation assessment uploads the recorded audio to Microsoft Azure only when an Azure key is present.
 - Dictation analysis and glosses send the relevant sentence text to OpenAI or Anthropic only when a key is present.
 - Keys are read from the macOS Keychain at the moment of use and are never logged.
 
+</details>
+
 ## Credits
 
 Offline speech and language components: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), the OpenAI Whisper base model (MIT), [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) (Apache-2.0). License texts are in `speaking/licenses/`.
 
-## License
-
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE).
 
 ---
 
-### 中文简介
+## 中文简介
 
 一个原生 macOS 英语学习工作台，用你自己选的真实播客和视频练听力和口语：
 
