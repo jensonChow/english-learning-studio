@@ -1,0 +1,7 @@
+Embedded offline speech and language components
+
+whisper.cpp v1.8.3 (MIT), https://github.com/ggml-org/whisper.cpp
+OpenAI Whisper multilingual base (MIT); ggml-base.bin SHA1 465707469ff3a37a2b9b8d8f89f2f99de7299dac, quantized locally to Q5_1.
+llama.cpp b5124 (MIT), https://github.com/ggml-org/llama.cpp
+The bundled coach uses the simple CPU example with stdin input and prompt echo disabled.
+Qwen2.5-1.5B-Instruct, Q4_K_M (Apache-2.0), https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF

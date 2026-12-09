@@ -1,0 +1,11 @@
+# Offline helpers and models are built or downloaded locally (see docs/setup.md)
+speaking/bin/
+speaking/models/
+# Media you practise with: keep it local (size and copyright)
+library/*/media.*
+extensive/*/media.*
+# Build output and system files
+*.app
+.studio-build.*
+.DS_Store
+__pycache__/

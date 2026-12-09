@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>英语学习工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-bar"><div class="wrap brand"><span class="brand-name"><img id="brand-mark" alt="" width="26" height="26">英语学习工作台</span>
+<nav class="module-nav" aria-label="学习模块"><button id="tab-home">学习首页</button><button id="tab-listen">精听</button><button id="tab-wide">泛听</button><button id="tab-speak">口语</button></nav></div></header>
+<main id="home" class="wrap work-home" aria-label="学习首页">
+  <section class="home-hero" id="home-days" aria-label="学习进展"><div class="hero-text"><p class="hero-date" id="days-date"></p><div class="days-today" id="days-today"></div><p class="hero-detail" id="days-detail"></p><p class="hero-leaf" id="days-leaf"></p></div>
+    <div class="days-chart"><svg class="willow" id="days-tree" role="img"></svg><div class="days-foot"><small id="days-caption"></small><button type="button" id="days-replay" class="text-action" hidden>回放生长</button></div></div></section>
+  <div class="home-grid">
+    <section class="home-lesson"><div class="home-episode"><img id="home-cover" width="144" height="144" alt=""><div><p class="byline" lang="en" id="home-byline"></p><h2 lang="en" id="home-title"></h2></div></div>
+    <div class="home-progress"><small id="home-listening-info"></small><progress id="home-progress" max="1" value="0" aria-label="精听进度"></progress></div>
+    <div class="home-actions"><button id="home-listen" class="primary-action">继续播放</button><button id="home-materials" class="text-action">全部资料 →</button></div></section>
+    <section class="home-question"><p class="byline" id="home-scenario">口语</p><h2 id="home-topic"></h2><p id="home-prompt" lang="en"></p><small id="home-speaking-info"></small><div class="home-actions"><button id="home-speak">进入练习 →</button><button id="home-scenarios" class="text-action">全部场景 →</button></div></section>
+  </div>
+  <section class="recent-study"><div class="subhead"><h2>最近标记</h2><button id="home-vocab" class="text-action">打开词汇与语法 →</button></div><div id="home-marks"></div></section>
+</main>
+<main class="wrap shelf" id="listening-shelf" hidden>
+  <div class="page-heading"><h1>精听资料</h1><span id="material-count"></span></div>
+  <div id="material-grid" class="shelf-grid"></div>
+  <p class="shelf-note">新的播客、音频或视频按 docs/content-packs.md 做成内容包后，会出现在这里。</p>
+</main>
+<main class="wrap shelf" id="extensive-shelf" hidden>
+  <div class="page-heading"><h1>泛听素材</h1><span id="extensive-count"></span></div>
+  <div id="extensive-grid" class="shelf-grid"></div>
+  <p class="shelf-note">新的视频用 tools/segment_extensive.py 切好段后，会出现在这里。</p>
+</main>
+<main class="wrap shelf" id="speaking-shelf" hidden>
+  <div class="page-heading"><h1>口语场景</h1><span id="scenario-count"></span></div>
+  <div id="scenario-grid" class="shelf-grid"></div>
+  <p class="shelf-note">新的口语场景按 docs/content-packs.md 写好后，会出现在这里。</p>
+</main>
+<main class="wrap layout" id="listening" hidden>
+  <div class="crumb"><button id="to-materials" class="text-action" type="button">‹ 全部资料</button></div>
+  <section class="player" aria-label="精听练习">
+    <div id="video-stage" hidden></div>
+    <div class="deck">
+      <div class="episode"><img class="episode-art" id="material-cover" width="76" height="76" alt=""><div><p class="byline" lang="en" id="material-byline"></p>
+      <h1 lang="en" id="material-title"></h1>
+      <p class="source-time" id="material-length" hidden></p></div></div>
+      <div class="transport">
+      <audio id="audio" preload="auto"></audio>
+      <div class="time"><span><strong id="clock">00:00</strong> / <span id="material-total"></span></span><span id="origin">完整播放</span></div>
+      <div id="rail"><div id="ticks" aria-hidden="true"></div><input id="seek" type="range" min="0" max="1" step=".05" value="0" aria-label="播放进度"></div>
+      <div class="controls"><button id="play" aria-keyshortcuts="Shift+Space">▶ 播放</button><button id="back" aria-keyshortcuts="ArrowLeft">← 后退 10 秒</button><button id="forward" aria-keyshortcuts="ArrowRight">快进 10 秒 →</button><button id="resume" hidden>返回练习位置</button>
+        <label class="speed"><span>倍速</span><select id="rate"><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label>
+      <button id="mark" aria-keyshortcuts="Space">标记没听懂 <kbd>Space</kbd></button></div>
+      <p id="status" role="status"></p>
+      </div>
+    </div>
+    <div class="player-shelf">
+      <div class="shelf-toolbar">
+        <button type="button" id="blind-toggle" aria-pressed="false" aria-controls="live study-content">盲听遮挡</button>
+        <label class="switch"><input id="captions" type="checkbox"> 显示字幕</label>
+        <button type="button" class="shelf-settings" aria-controls="settings-panel" aria-expanded="false">设置</button>
+      </div>
+      <div class="shelf-panels" hidden>
+        <section id="settings-panel" aria-label="设置" aria-hidden="true">
+          <div class="playback-fields">
+            <label>后退 <input id="backSeconds" type="number" min="1" step="1" value="10" aria-label="后退秒数"> 秒</label>
+            <label>快进 <input id="forwardSeconds" type="number" min="1" step="1" value="10" aria-label="快进秒数"> 秒</label>
+            <label>反应延迟 <input id="delay" type="number" min="0" max="3" step=".1" value=".8" aria-describedby="delay-help"> 秒</label>
+          </div>
+          <p class="note" id="delay-help">如果总是标晚，调大反应延迟。倍速播放时自动换算。</p>
+          <p class="gesture">轻点空格标记刚听过的 3 个词。⇧ 空格播放或暂停，← 后退，→ 快进；↑ ↓ 在标记和词条之间上下移动。Mac 顶排的 ⏮、⏭ 和 ⏯ 也可操作。</p>
+          <div class="playback-fields" id="lex-auto-settings" hidden>
+            <label><input id="lex-auto" type="checkbox"> 标记攒够后自动整理词汇</label>
+            <label>攒够 <select id="lex-threshold" aria-label="自动整理门槛"><option value="10">10 处</option><option value="20">20 处</option><option value="30">30 处</option></select></label>
+            <small>仅发送标记附近的英文和已有主题，使用你在钥匙串里配置的 OpenAI 或 Anthropic 密钥。</small>
+          </div>
+          <div class="links" id="material-links"><button id="transfer" type="button">导出练习记录</button></div>
+        </section>
+      </div>
+    </div>
+    <div id="live" hidden></div>
+  </section>
+  <div id="mini-player" hidden><div class="mini-inner"><button id="mini-play" type="button" aria-label="播放或暂停">▶</button><span class="mini-time"><strong id="mini-clock">00:00</strong> / <span id="mini-total"></span></span><span id="mini-title" lang="en"></span><button id="mini-resume" type="button" hidden>返回练习位置</button><button id="mini-mark" type="button">标记没听懂 <kbd>Space</kbd></button></div></div>
+  <p id="blind-summary" hidden>原句与标记词已遮挡 <span id="blind-count"></span></p>
+  <div id="study-content">
+  <div class="study-tabs" role="group" aria-label="精听内容">
+    <button id="listen-chapters" aria-controls="chapter-panel" aria-pressed="false">选段</button>
+    <button id="listen-review" aria-controls="review-panel" aria-pressed="true">标记与复习 <span id="count">0 条</span></button>
+    <button id="listen-vocab" aria-controls="lexicon" aria-pressed="false">词汇与语法</button>
+  </div>
+  <section id="chapter-panel" aria-labelledby="listen-chapters" hidden><div id="chapter-list"></div></section>
+  <section id="review-panel" class="review" aria-labelledby="listen-review">
+    <div id="library" hidden>
+      <div class="mark-library">
+      <div class="queue-heading">
+      <div class="segments" role="group" aria-label="按是否练过筛选">
+        <button data-filter="all" aria-pressed="true">全部</button><button data-filter="pending" aria-pressed="false">还没练</button><button data-filter="done" aria-pressed="false">练过</button>
+      </div>
+      <nav id="pagination" aria-label="标记分页" hidden>
+        <button id="prev" aria-label="上一页">‹</button><label><select id="pages" aria-label="跳转页码"></select> <span id="page-total"></span></label><button id="next" aria-label="下一页">›</button>
+      </nav>
+      <button id="list-progress" type="button" class="text-action" title="难点汇总" aria-controls="overview"></button>
+      </div>
+      <div id="review-window" aria-label="全部标记，最新在前">
+        <div id="marks"></div><p id="no-matches" hidden>当前筛选下没有标记。</p>
+      </div>
+
+      </div>
+      <div id="mark-detail" role="region" aria-label="原句复习" hidden></div>
+    </div>
+    <details class="overview" id="overview" hidden><summary>难点汇总</summary><p id="summary"></p></details>
+    <div class="empty" id="empty"><span class="bookmark" aria-hidden="true"></span><h3>还没有标记</h3><p>听到卡住的地方，轻点空格。<br>对应的原声和文本会收在这里。</p></div>
+  </section>
+  <section id="lexicon" hidden class="review lexicon" aria-labelledby="listen-vocab">
+    <div class="lex-tools"><input type="search" id="lex-search" aria-label="搜索全部表达或释义" placeholder="搜索全部表达或释义"><label>类型 <select id="lex-filter"><option>全部</option><option>搭配与句式</option><option>单词与术语</option><option>原文片段</option></select></label>
+      <span id="lex-auto-tools" hidden><span id="lex-auto-state" role="status"></span><button id="lex-run" type="button">立即整理</button></span></div>
+    <p id="lex-info"></p><div id="lex-groups" role="group" aria-label="按听力练习主题浏览"></div>
+    <section id="lex-focus" aria-labelledby="lex-group-name" hidden><h3 id="lex-group-name"></h3><p id="lex-strategy"></p></section>
+    <div id="lex-desk" hidden><div id="lex-list" role="group" aria-label="表达索引"></div><div id="lex-detail" role="region" aria-label="原声与完整原句"></div></div>
+  </section>
+  </div>
+</main>
+<main class="wrap wide" id="extensive" hidden aria-label="泛听">
+  <aside class="wide-rail">
+    <div class="wide-head"><div class="crumb"><button id="to-wides" class="text-action" type="button">‹ 全部素材</button></div><p class="byline" lang="en" id="wide-byline"></p><h1 lang="en" id="wide-title"></h1><small id="wide-progress"></small></div>
+    <div id="wide-list" role="group" aria-label="全部小段"></div>
+  </aside>
+  <section class="wide-stage" aria-label="泛听练习">
+    <div class="wide-deck">
+      <div class="wide-screen"><video id="wide-video" preload="metadata" playsinline></video></div>
+      <div class="wide-track" aria-hidden="true"><i id="wide-bar"></i></div>
+      <div class="wide-controls"><button id="wide-play" type="button" aria-label="播放" aria-keyshortcuts="Shift+Space">▶</button><span id="wide-clock">0:00 / 0:00</span><button id="wide-back" type="button" aria-keyshortcuts="ArrowLeft">← 5 秒</button>
+        <label class="wide-field">倍速 <select id="wide-rate"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
+        <button id="wide-mark" type="button" aria-keyshortcuts="Space">这句没听懂 <kbd>空格</kbd></button></div>
+    </div>
+    <div id="wide-flow" class="wide-flow"></div>
+  </section>
+</main>
+<main class="wrap studio" id="speaking" hidden>
+  <aside class="topic-rail" aria-label="题库"><button id="to-scenarios" class="scenario-switch" type="button"><small>场景</small><span id="scenario-name"></span><i aria-hidden="true">›</i></button><h2 id="rail-title">题库</h2>
+    <div class="topic-search"><input id="sp-search" type="search" placeholder="搜中文或英文问题" aria-label="用中文或英文查找题目" aria-controls="sp-matches"><kbd>⌘K</kbd></div>
+    <div id="sp-matches" hidden><p id="sp-match-count" role="status"></p><div id="sp-match-list"></div></div>
+    <div id="thread-list" hidden></div>
+    <div id="topic-list"></div>
+    <p class="rail-legend"><i data-state="recorded"></i>录过音<i data-state="reviewed"></i>复盘过</p>
+    <label class="compact-topic">选择主问题 <select id="sp-topic"></select></label>
+  </aside>
+  <div class="speaking-column">
+    <section class="answer-desk" aria-labelledby="sp-question">
+      <details id="sp-persona" hidden><summary><span>人设</span><em id="sp-persona-line"></em></summary><div id="sp-persona-body"></div></details>
+      <div class="question-head">
+        <div class="rounds" id="sp-rounds" aria-label="问题轮次" hidden></div>
+        <div id="sp-thread" hidden><div class="thread-bar"><span id="sp-thread-place"></span><span id="sp-thread-pips" role="group" aria-label="这段对话的每一问"></span><span class="thread-steps"><button id="sp-thread-prev" type="button">‹ 上一问</button><button id="sp-thread-next" type="button">下一问 ›</button></span></div><dl id="sp-thread-notes"></dl></div>
+        <h1 id="sp-question" lang="en" tabindex="-1"></h1>
+        <p id="sp-alternate" hidden><span>也可能这样问</span><span id="sp-alternate-text" lang="en"></span></p>
+        <blockquote id="sp-anchor" hidden></blockquote>
+      </div>
+      <div class="desk-bar">
+        <div class="segments view-switch" id="sp-view" role="group" aria-label="练习或复盘"><button type="button" data-view="practice" aria-pressed="true">练习</button><button type="button" data-view="review" aria-pressed="false" disabled>复盘</button></div>
+        <div class="desk-options" id="sp-hints" role="group" aria-label="选择提示程度"><span>提示</span>
+          <button data-hint="script">口语稿</button><button data-hint="keywords">关键词</button><button data-hint="points">要点</button><button data-hint="none">只看问题</button>
+        </div>
+        <div class="desk-options" id="sp-pages" role="group" aria-label="复盘内容"></div>
+      </div>
+      <section id="sp-guidance" aria-labelledby="sp-guide-title">
+        <h2 id="sp-guide-title" class="sr-only">跟读口语稿</h2>
+        <ol id="sp-guide" aria-labelledby="sp-guide-title"></ol>
+        <p id="sp-notation">/ 短停顿　<strong>粗体</strong> 重读　↗ 轻扬　↘ 收低</p>
+      </section>
+      <div class="speaking-extras topic-notes">
+        <p><span>答题提示</span><span id="sp-note"></span></p>
+        <p class="topic-sources"><span>依据</span><span id="sp-sources" class="links"></span></p>
+      </div>
+      <div id="sp-review-text" hidden><div id="sp-report" aria-live="polite"></div></div>
+      <details id="sp-archive" class="archive" hidden><summary>其他轮次的历史录音</summary><div id="archive-list"></div></details>
+    </section>
+    <section class="speaking-dock" aria-label="录音与回听">
+      <button class="record" id="sp-record">开始录音</button><strong id="sp-clock">00:00</strong>
+      <p id="sp-empty">录完这一遍，可以在这里回听和分析。</p>
+      <div id="sp-result" hidden>
+        <select id="sp-history" aria-label="选择要回听的回答"></select>
+        <audio id="sp-player" controls preload="metadata"></audio>
+        <button id="sp-analyze" title="分析这一遍的发音、停顿和节奏">分析</button>
+        <button id="sp-next" title="根据这一遍回答，生成下一个追问"></button>
+        <button id="sp-remove" title="删除这一遍录音和分析">删除</button>
+      </div>
+      <p id="sp-msg" role="status"></p>
+    </section>
+  </div>
+</main>
+<script src="boot.js"></script>
+<script>{const d=new Date();document.getElementById('brand-mark').src='icons/mark-'+(window.dailyIcon||((Math.floor(Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,11,4))/864e5)/3)+3)%7+7)%7+1)+'.png';}</script>
+<script>{const tabs=['tab-home','tab-listen','tab-wide','tab-speak'].map(id=>document.getElementById(id)),bridge=window.webkit?.messageHandlers?.chrome;
+// Tell the window toolbar which module and page are showing, so its tabs, subtitle and back button follow.
+// Where you are goes to the toolbar at once. A lock is only reported if it lasts: the page locks itself for a moment on
+// every question change, and passing that on made the toolbar's back button and title jump.
+let sentPlace='',sentLocked='',lockTimer;
+const chromeNow=()=>{
+  const view=[...document.querySelectorAll('main')].find(m=>!m.hidden)?.id||'home';
+  const place={listening:window.MATERIAL?.title,extensive:window.EXTENSIVE?.title,speaking:window.SCENARIO?.title,'listening-shelf':'全部资料','extensive-shelf':'全部素材','speaking-shelf':'全部场景'}[view]||'';
+  // On a system that draws the listening tabs itself, they are told which view is open and how many places are marked.
+  const page=document.getElementById('listening'), study=view==='listening'?{view:page.dataset.view||'chapters',count:document.getElementById('count').textContent,
+    blind:document.getElementById('study-content').dataset.blind==='true',summary:!document.getElementById('overview').hidden}:null;
+  return {tab:tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),locked:tabs.flatMap((b,i)=>b.disabled?[i]:[]),place,back:['listening','extensive','speaking'].includes(view)?view+'-shelf':'',study};
+};
+const chromeSend=state=>{sentPlace=JSON.stringify([state.tab,state.place,state.back]);sentLocked=JSON.stringify(state.locked);bridge?.postMessage(state);};
+window.chromeState=()=>{clearTimeout(lockTimer);chromeSend(chromeNow());};
+const chromeChanged=()=>{
+  const state=chromeNow();
+  if(JSON.stringify([state.tab,state.place,state.back])!==sentPlace){clearTimeout(lockTimer);chromeSend(state);return;}
+  clearTimeout(lockTimer);
+  lockTimer=setTimeout(()=>{const now=chromeNow();if(JSON.stringify(now.locked)!==sentLocked)chromeSend(now);},350);
+};
+if(bridge){const watch=new MutationObserver(chromeChanged);for(const b of tabs)watch.observe(b,{attributes:true,attributeFilter:['aria-pressed','disabled']});
+  for(const m of document.querySelectorAll('main'))watch.observe(m,{attributes:true,attributeFilter:['hidden']});chromeState();}}</script>
+</body></html>

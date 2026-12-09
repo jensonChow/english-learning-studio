@@ -1,0 +1,1666 @@
+:root {
+  color-scheme: light dark;
+  --bg:#f7f7f7; --card:#fff; --ink:#171717; --muted:#606060; --line:#d6d6d6;
+  --fill:#f2f2f2; --accent:#252525; --tint:#e9e9e9; --hilite:#f8e7bb; --record-indicator:#bc3432;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;
+  --reading:ui-serif,"New York",Georgia,"Times New Roman",serif;
+}
+@media(prefers-color-scheme:dark) {
+  :root { --bg:#141414; --card:#1c1c1c; --ink:#f5f5f5; --muted:#b5b5b5; --line:#454545;
+    --fill:#282828; --accent:#ededed; --tint:#383838; --hilite:#5c482a; --record-indicator:#ff7771 }
+}
+::selection { background:var(--ink); color:var(--card) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 var(--sans); -webkit-font-smoothing:antialiased }
+.wrap { width:min(1140px,93%); margin-inline:auto }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.brand,.subhead,.controls,.setting,.entry-head,.links,.actions,.episode,.mark-row,.segments,nav { display:flex; align-items:center }
+.brand { height:58px; gap:10px; font-size:17px; letter-spacing:-.025em }
+.brand-topic { color:var(--muted); font-size:13px; border-left:1px solid var(--line); padding-left:12px }
+.layout { display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,1fr); align-items:start; gap:22px; padding-block:32px 48px }
+.player,.review { min-width:0; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 3px 18px #00000006 }
+.deck,.sheet,.review { padding:clamp(18px,2.4vw,32px) }
+.deck { border-bottom:1px solid var(--line) }
+.episode { align-items:center; gap:18px }
+h1,h2,h3,p { margin:0 }
+h1 { max-width:26ch; margin:5px 0 7px; font-size:clamp(24px,2.5vw,35px); line-height:1.1; letter-spacing:-.047em; text-wrap:balance }
+h2 { font-size:21px; line-height:1.25; letter-spacing:-.035em } h3 { font-size:15px }
+.byline,.source-time,.meta,.row-time,.kind,.order,.details,.note,.links,.speed,#status,.gesture,.hint { color:var(--muted); font-size:12px }
+.byline { font-size:13px; font-weight:550 } .byline span { color:var(--line); margin:0 2px }
+.source-time,.time,.row-time,.meta,nav { font-variant-numeric:tabular-nums }
+.time { display:flex; align-items:baseline; justify-content:space-between; margin-top:25px; color:var(--muted); font-size:13px }
+#clock { color:var(--ink); font-size:25px; font-weight:600; letter-spacing:-.04em }
+#rail { position:relative; margin:3px 0 12px }
+#ticks { position:absolute; inset:0 8px; pointer-events:none }
+#ticks i { position:absolute; top:0; min-width:2px; height:3px; background:var(--accent); border-radius:2px }
+#seek { display:block; width:100%; margin:0; height:22px; accent-color:var(--accent); cursor:pointer }
+.controls,.actions,.links { flex-wrap:wrap; gap:8px }
+button,input,select { font:inherit; accent-color:var(--accent) }
+button,select,input[type=number] { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:5px 10px }
+button,select,summary,.switch { cursor:pointer } button:hover,select:hover { background:var(--fill) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+button:disabled { opacity:.35; cursor:default }
+#play,#mark { font-weight:600 }
+#play { background:var(--ink); color:var(--card); padding-inline:17px }
+.controls button,.speed select { min-height:34px; font-size:13px }
+.speed { margin-left:auto; display:flex; align-items:center; gap:6px }
+#mark { display:flex; justify-content:center; align-items:center; gap:10px; width:100%; padding:11px 16px; background:var(--accent); color:var(--card); border:0; font-size:15px; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+#mark:active { box-shadow:inset 0 0 0 2px var(--muted) }
+kbd { padding:0 5px; border:1px solid #ffffff80; border-radius:4px; font:11px/1.6 ui-monospace,monospace }
+.gesture { margin-top:8px;text-align:center } .gesture strong { color:var(--ink) }
+#status { color:var(--accent); min-height:1.55em; text-align:center }
+.setting,.subhead,.entry-head,.actions { justify-content:space-between; gap:8px }
+.setting { border-top:1px solid var(--line); padding-top:14px } .delay-control input { width:4.4em }
+.note { margin-top:3px }
+.transcript-head { margin:20px 0 9px; border-top:1px solid var(--line); padding-top:16px }
+.transcript-head h2 { font-size:16px } .switch { font-size:13px }
+#live { padding:12px; background:var(--fill); border-radius:10px; color:var(--muted) }
+#live:lang(en) { color:var(--ink); font-size:16px }
+.links { margin-top:12px; gap:6px 13px }
+a,#transfer { color:var(--accent); text-decoration:none } a:hover,#transfer:hover { text-decoration:underline }
+#transfer { background:none; border:0; padding:0; font:inherit }
+#count { color:var(--muted); margin-left:4px; font-size:13px; font-weight:450; white-space:nowrap }
+.overview { margin:14px 0; font-size:13px }
+.overview summary { width:fit-content; color:var(--accent) }
+#summary { margin-top:6px; padding:10px 12px; border-radius:9px; background:var(--fill); white-space:pre-line }
+.segments { padding:3px; background:var(--fill); border-radius:9px; gap:3px; margin-bottom:8px }
+.segments button { flex:1; border:0; background:transparent; color:var(--muted); padding:5px 2px; font-size:13px }
+.segments button[aria-pressed=true] { color:var(--ink); background:var(--card); box-shadow:0 1px 4px #0002; font-weight:600 }
+.item { border-bottom:1px solid var(--line) }
+.mark-row { width:100%; min-height:48px; border:0; padding:9px 5px; gap:10px; text-align:left; background:transparent }
+.mark-row[aria-expanded=true] { background:var(--tint) }
+.row-time { width:42px; flex:none } .preview { flex:1; min-width:0; overflow-wrap:anywhere; line-height:1.5 }
+.preview mark { padding:1px 2px; font-weight:650; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.kind { flex:none } .chevron { color:var(--muted); font-size:18px }
+.item-body { background:var(--fill); padding:12px 14px; margin:0 0 10px; border-radius:10px }
+.entry-head button,.actions select,.remove { font-size:12px }
+.excerpt { font-size:17px; line-height:1.65; margin:10px 0; overflow-wrap:anywhere }
+.token { font:inherit; padding:0 1px; background:none; border:0; border-radius:3px }
+.token:hover { text-decoration:underline }
+mark,.token[aria-pressed=true] { background:var(--hilite); color:var(--ink); border-radius:3px }
+.details { margin:5px 0 12px }
+.remove { border:0; background:none; color:var(--muted) }
+nav { justify-content:space-between; margin-top:12px; font-size:12px; color:var(--muted) }
+nav button { font-size:20px; line-height:1; min-width:35px }
+nav select { padding:3px }
+.empty,#no-matches { text-align:center; padding:36px 12px; color:var(--muted); font-size:13px }
+.empty { background:var(--fill); border-radius:12px; margin-top:20px }
+.empty h3 { color:var(--ink); margin:8px 0 4px }
+.bookmark { display:inline-block; width:16px; height:22px; background:var(--accent); clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%) }
+@media(max-width:800px) { .layout { grid-template-columns:minmax(0,1fr); max-width:620px; gap:15px; padding-top:16px } }
+@media(max-width:420px) { .episode { gap:12px } .brand { height:50px } h1 { font-size:23px } .kind { font-size:11px } }
+
+.chapter-picker { margin-top:18px; border-top:1px solid var(--line); padding-top:14px }
+.chapter-picker label { font-weight:600 }
+.chapter-picker>div { display:flex; gap:7px; margin:6px 0 }
+.chapter-picker select { flex:1; min-width:0; width:100%; font-size:13px }
+.chapter-picker button { flex:none; font-size:13px }
+#chapter-note { font-size:13px; color:var(--muted); line-height:1.5 }
+
+.module-nav { margin:0 0 0 auto; background:var(--fill); padding:3px; border-radius:9px; gap:3px }
+.module-nav button,.rounds button { border:0; background:transparent; font-size:13px; padding:5px 17px }
+.module-nav [aria-pressed=true],.rounds [aria-pressed=true] { color:var(--accent); background:var(--card); box-shadow:0 1px 4px #0002 }
+.studio { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:22px; padding-block:32px 48px }
+.practice { background:var(--card); border:1px solid var(--line); padding:clamp(18px,2.2vw,30px); border-radius:20px; min-width:0 }
+.topic-line,.rec-controls,.phonics-row,.review-actions,.feedback-head { display:flex; align-items:center; justify-content:space-between; gap:9px; flex-wrap:wrap }
+.topic-line label,.topic-line h2 { font-size:19px; font-weight:650 }
+.topic-line select { max-width:100%; font-size:13px; min-width:0 }
+.rounds { display:inline-flex; margin:20px 0 14px; background:var(--fill); border-radius:10px; padding:3px; gap:2px }
+.studio h1 { font-size:clamp(23px,2.2vw,32px); max-width:36ch; text-wrap:initial; letter-spacing:-.035em; line-height:1.21 }
+.source-detail,.phonics { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; font-size:13px; color:var(--muted) }
+.source-detail summary,.phonics summary { color:var(--accent) }
+.source-detail p,.phonics p { margin:8px 0 }
+.recorder { margin-top:18px; padding:16px; border-radius:13px; background:var(--fill) }
+.rec-controls { font-size:12px } .rec-controls select { font-size:12px; padding:3px }
+.metrics { display:flex; gap:28px; margin:17px 0 8px }
+.metrics strong,.metrics span { display:block } .metrics strong { font-size:30px; line-height:1.2; font-variant-numeric:tabular-nums; letter-spacing:-.04em }
+.metrics span,.practice small,#sp-cue,#sp-msg,#sp-empty { color:var(--muted); font-size:13px }
+#sp-progress { width:100%; height:6px; accent-color:var(--accent) }
+#sp-cue { margin:4px 0 12px }
+.record,#sp-analyze { background:var(--accent); color:var(--card); border:0; font-weight:600 }
+.record { width:100%; padding:10px } .record.running::before { content:""; display:inline-block; width:.6em; height:.6em; margin-right:.5em; border-radius:2px; background:var(--record-indicator); vertical-align:.03em }
+.record.running { background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink) }
+#sp-msg { margin-top:5px; overflow-wrap:anywhere }
+#sp-next { margin-top:16px } .phonics-row { justify-content:flex-start; margin:10px 0 }
+#sp-player { width:100%; margin:13px 0 } #sp-empty { margin:20px 0 }
+#sp-history { max-width:min(100%,260px) }
+#sp-remove { color:var(--muted); font-size:12px } #sp-report h3 { margin:14px 0 6px }
+#sp-report .utterance { padding:9px 0; border-top:1px solid var(--line); overflow-wrap:anywhere }
+#sp-report .utterance button,#sp-report .jump { font-size:12px; padding:2px 5px; color:var(--accent); margin-right:6px }
+#sp-report .suggestion { margin-top:5px; color:var(--accent) } .practice .links { margin-top:5px }
+@media(max-width:800px){ .studio { grid-template-columns:minmax(0,1fr); max-width:620px; padding-top:16px } }
+@media(max-width:440px){ .brand-topic { display:none } .module-nav button { padding:5px 11px } }
+
+.studio { grid-template-columns:minmax(190px,240px) minmax(0,1fr); max-width:1100px; gap:34px }
+.topic-rail { padding-block:14px; position:sticky; top:12px }
+.topic-rail h2 { padding-inline:12px; margin-bottom:12px; font-size:16px }
+#topic-list { display:grid; gap:3px }
+#topic-list h3 { margin:12px 12px 3px; font-size:13px; color:var(--muted) }
+#topic-list button { text-align:left; border:0; color:var(--muted); background:none; padding:9px 12px; font-size:14px; white-space:normal }
+#topic-list button[aria-current=true] { background:var(--tint); color:var(--accent); font-weight:650 }
+.compact-topic { display:none }
+.speaking-column { min-width:0; display:grid; gap:16px }
+.answer-desk { padding:clamp(24px,3.5vw,46px) }
+.rounds { margin:0 0 22px; background:none; padding:0; align-items:center }
+.rounds button { padding:5px 9px }
+.rounds button:disabled { opacity:.52 }
+.rounds [aria-pressed=true] { background:var(--tint); box-shadow:none }
+.studio h1 { font-size:clamp(26px,3.1vw,39px); line-height:1.18; max-width:34ch; margin:0 }
+#sp-anchor { margin:18px 0 0; border-left:3px solid var(--accent); padding:4px 12px; color:var(--muted); overflow-wrap:anywhere }
+.recorder { position:relative; margin-top:24px; padding:20px; background:var(--fill) }
+.rec-controls { justify-content:flex-end }
+.metrics { margin:0 0 10px }
+.record { width:auto; min-width:150px }
+#sp-next { background:var(--tint); color:var(--accent); border:0; font-weight:600; margin:12px 0 0 }
+.archive summary { cursor:pointer }
+#archive-list { display:grid; gap:6px; margin-top:12px }
+#archive-list button { text-align:left; white-space:normal }
+@media(max-width:800px){.studio { grid-template-columns:1fr; gap:10px; max-width:680px }.topic-rail {position:static;padding:0}.topic-rail h2,#topic-list {display:none}.compact-topic {display:flex;align-items:center;gap:12px;font-weight:600}.compact-topic select {max-width:75%}}
+
+
+#sp-review-msg { color:var(--muted); font-size:13px; margin-top:8px }
+
+#review-window { display:grid }
+#review-ruler,#marks,#no-matches,#mark-detail { grid-area:1/1; min-width:0; align-self:start }
+#review-ruler { display:grid; visibility:hidden; pointer-events:none }
+#review-ruler .mark-row { grid-area:1/1; border-bottom:1px solid transparent }
+#review-window .mark-row { min-height:3.8rem; padding:8px 5px }
+#marks .item { border:0 }
+#marks .mark-row { border-bottom:1px solid var(--line) }
+#pagination { border-top:1px solid var(--line); min-height:36px; padding-top:8px }
+#mark-detail .back-to-marks { display:block; margin-bottom:12px; color:var(--accent) }
+#mark-detail .item-body { margin:0; padding:16px }
+.lexicon { grid-column:1/-1 }
+.lexicon>.subhead,.lex-tools,.lex-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.lex-tools input { width:165px; max-width:100%; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink) }
+.lexicon label,#lex-info,.lex-source,.lex-meta { color:var(--muted); font-size:12px }
+#lex-info { margin:7px 0 14px }
+.lex-item { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(18px,4vw,50px); border-top:1px solid var(--line); padding:20px 0; overflow-wrap:anywhere }
+.lex-description h3 { font-size:clamp(19px,2vw,24px); line-height:1.2; margin:0 0 7px }
+.lex-meta { margin-top:9px }
+.lex-example { font-size:16px; line-height:1.55; padding:9px 12px; background:var(--fill); border-radius:8px }
+.lex-example mark { padding-inline:2px }
+.lex-actions { margin:8px 0; gap:5px }
+.lex-actions button,.lex-actions select { font-size:12px; padding:4px 9px; max-width:100% }
+.lex-actions .lex-play { color:var(--accent); background:var(--tint); border-color:transparent; font-weight:600 }
+.lex-position { color:var(--muted); font-variant-numeric:tabular-nums; font-size:12px; margin-right:4px }
+.lex-context { margin-top:5px; font-size:13px }
+.lex-context summary { color:var(--accent); width:fit-content }
+.lex-context p { margin-top:6px }
+#lex-nav { justify-content:center; gap:15px; border-top:1px solid var(--line); margin:0; padding-top:14px }
+@media(max-width:680px){.lex-item {grid-template-columns:minmax(0,1fr);gap:10px}.lex-tools input {width:145px}}
+
+.app-bar { position:sticky; top:0; z-index:5; background:var(--card) }
+.brand { gap:34px; height:56px }
+.brand-name { font-size:16px; font-weight:650; letter-spacing:.01em; white-space:nowrap }
+.module-nav { padding:0; background:none; align-self:stretch; margin:0; gap:18px }
+.module-nav button { align-self:stretch; color:var(--muted); border-radius:0; padding:0 2px; border-bottom:2px solid transparent; font-size:14px }
+.module-nav [aria-pressed=true] { box-shadow:none; background:none; color:var(--accent); border-bottom-color:var(--accent); font-weight:650 }
+button:focus-visible,summary:focus-visible,select:focus-visible { outline-width:2px }
+#lexicon,#mark-detail,.studio h1 { scroll-margin-top:72px }
+.work-home { max-width:1040px; padding-block:clamp(30px,5vh,54px) 48px }
+.page-heading,.home-episode { display:flex; align-items:center; gap:22px }
+.page-heading { justify-content:space-between; margin-bottom:22px; flex-wrap:wrap; gap:6px 14px }
+.page-heading h1 { font-size:30px; margin:0 }
+.page-heading span,.home-progress small,.home-question small,.home-empty { font-size:13px; color:var(--muted) }
+.home-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); border-block:1px solid var(--line); padding-block:26px }
+.home-lesson { padding-right:clamp(18px,3vw,42px) }
+.home-question { border-left:1px solid var(--line); padding-left:clamp(18px,3vw,42px); display:flex; align-items:flex-start; flex-direction:column }
+.home-episode img,.episode-art { object-fit:cover; border-radius:5px; flex:none; box-shadow:0 1px 3px #00000026 }
+.home-episode img { width:clamp(88px,10vw,132px); height:auto }
+.home-episode h2,.episode h1,.studio h1,#home-prompt,.lex-example,.excerpt { font-family:var(--reading); letter-spacing:-.015em }
+.home-episode h2 { margin-top:8px; font-size:clamp(25px,3.1vw,40px); line-height:1.09; font-weight:550 }
+.home-progress { margin:18px 0 12px }
+.home-progress progress,#sp-progress { display:block; width:100%; height:5px; margin:7px 0; accent-color:var(--accent) }
+.primary-action,.record,#mark { border:0; background:var(--accent); color:var(--card) }
+.primary-action,#home-speak { padding:7px 16px; font-weight:600 }
+.primary-action:hover,#mark:hover { background:var(--ink); color:var(--card) }
+.home-question h2 { font-size:22px; margin:6px 0 }
+#home-prompt { font-size:19px; line-height:1.35; margin-bottom:8px }
+#home-speak { margin-top:auto }
+.home-question small { margin-bottom:16px }
+.recent-study { margin-top:30px }
+.recent-study .subhead { margin-bottom:8px }
+.recent-row { display:flex; width:100%; align-items:center; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:12px 2px; gap:18px }
+.recent-row time { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.recent-row .preview { font-size:16px; line-height:1.5; color:var(--ink) }
+.recent-action,.text-action { color:var(--accent); font-size:13px }
+.text-action { border:0; background:transparent; padding:5px 2px }
+.home-empty { padding:16px 0 }
+.player,.review,.practice { border-radius:10px; box-shadow:none }
+.layout,.studio { padding-top:24px }
+.episode h1 { font-size:clamp(24px,2.4vw,32px); font-weight:550; line-height:1.12 }
+.episode-art { width:64px; height:64px }
+.time { margin-top:18px }
+#mark { margin-top:12px; padding:9px; font-weight:550 }
+#status:empty { min-height:0 }
+.chapter-picker { margin-top:15px; padding-top:10px }
+.chapter-picker summary,.player-options summary { cursor:pointer; color:var(--muted); font-weight:550 }
+.sheet { padding-top:14px }
+.transcript-head { margin:0 0 10px; border:0; padding:0 }
+#live:lang(en) { font:19px/1.5 var(--reading) }
+.player-options { margin-top:16px; border-top:1px solid var(--line); padding-top:10px }
+.player-options .gesture { text-align:left }
+.player-options .setting { border:0 }
+#marks .mark-row { border-radius:0 }
+.topic-rail { top:68px; max-height:calc(100vh - 85px); overflow:auto }
+.answer-desk { padding:clamp(20px,3.2vw,40px) }
+.studio h1 { font-weight:500; font-size:clamp(26px,2.8vw,36px); max-width:40ch; line-height:1.2 }
+.recorder { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 14px; padding:18px; border-radius:8px }
+.metrics { grid-row:1; grid-column:1; margin:0 }
+.rec-controls { grid-row:1; grid-column:2 }
+#sp-progress,#sp-msg { grid-column:1/-1 }
+#sp-cue { margin:0; font-size:13px }
+.record { min-width:110px; padding:8px 14px }
+#sp-msg:empty,#sp-review-msg:empty { display:none }
+.lex-example { font-size:18px; background:transparent; border-left:2px solid var(--line); border-radius:0; padding:2px 12px }
+.lex-item h3 { letter-spacing:-.025em }
+@media(max-width:800px){.topic-rail{max-height:none;overflow:visible}.episode-art{width:54px;height:54px}}
+@media(max-width:680px){
+ .home-grid { grid-template-columns:1fr; padding-block:18px; gap:20px }
+ .home-lesson { padding:0 }
+ .home-question { border:0; border-top:1px solid var(--line); padding:16px 0 0 }
+ .brand { gap:12px; justify-content:space-between }
+ .module-nav { gap:8px }
+ .module-nav button { font-size:13px }
+ .page-heading { margin-bottom:12px }
+ .recorder { padding:12px; gap:8px }.metrics { gap:14px }
+}
+
+/* Listening desk */
+#listening { display:block; max-width:1140px; padding-block:22px 48px }
+#listening .player { overflow-wrap:anywhere; border-radius:14px }
+#listening .deck { display:grid; grid-template-columns:minmax(230px,.88fr) minmax(0,1.12fr); align-items:center; gap:clamp(20px,3vw,44px); padding:20px 24px; border:0 }
+#listening .episode-art { width:clamp(60px,6.3vw,84px); height:auto }
+#listening .episode h1 { font-size:clamp(23px,2.35vw,31px); text-wrap:pretty }
+#listening .time { margin:0 }
+#listening #clock { font-size:19px }
+#listening #rail { margin:0 0 5px }
+#listening .controls { gap:6px }
+#listening .controls button,#listening .speed select { min-height:32px; padding:5px 9px; font-size:12px }
+#listening #mark { width:auto; margin:0 0 0 auto; gap:6px; padding-inline:12px }
+#listening #play { background:var(--card); color:var(--ink) }
+#listening .speed { margin:0 }
+#listening .speed span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#listening #status { text-align:right }
+.player-shelf { padding:8px 24px; border-top:1px solid var(--line) }
+.shelf-toolbar { display:flex; align-items:center; gap:6px }
+.shelf-toolbar button { display:flex; align-items:center; gap:6px; padding:5px 9px; border:0; background:transparent; color:var(--muted); font-size:13px }
+.shelf-toolbar button[aria-expanded]::after { content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-1px) rotate(45deg) }
+.shelf-toolbar button[aria-expanded=true],.shelf-toolbar button:hover { background:var(--fill); color:var(--ink) }
+.shelf-toolbar button[aria-expanded=true]::after { transform:translateY(1px) rotate(225deg) }
+.listening-visibility { margin-left:auto; display:flex; align-items:center; gap:12px; white-space:nowrap }
+.shelf-toolbar .switch { color:var(--muted) }
+#blind-toggle { border:1px solid var(--line); color:var(--ink) }
+#blind-toggle[aria-pressed=true] { background:var(--ink); color:var(--card); border-color:var(--ink) }
+#blind-summary { margin:18px 0; padding:12px 2px; border-bottom:1px solid var(--line); color:var(--muted) }
+#blind-count { margin-left:12px; font-variant-numeric:tabular-nums; font-size:12px }
+@media(max-width:520px){.shelf-toolbar { flex-wrap:wrap }.listening-visibility { gap:6px }}
+.shelf-panels { display:grid; margin-top:8px; padding:12px 8px 6px; border-top:1px solid var(--line) }
+.shelf-panels section { grid-area:1/1; min-width:0; align-self:start }
+.shelf-panels [aria-hidden=true] { visibility:hidden; pointer-events:none }
+.shelf-panels .chapter-picker { margin:0; border:0; padding:0 }
+.playback-fields { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center }
+.playback-fields label { white-space:nowrap; font-size:13px }
+.playback-fields input { width:5em; padding:4px 6px }
+.shelf-panels .gesture { text-align:left }
+#listening #live { margin:0 24px 14px }
+.study-tabs { display:flex; align-items:stretch; gap:24px; margin:18px 0 14px; border-bottom:1px solid var(--line) }
+.study-tabs button { display:flex; align-items:center; gap:7px; border:0; border-radius:0; border-bottom:2px solid transparent; background:none; padding:9px 1px 11px; color:var(--muted); font-size:16px; font-weight:550 }
+.study-tabs button[aria-pressed=true] { color:var(--ink); border-bottom-color:var(--ink) }
+#count { margin:0; font-size:12px; background:var(--fill); padding:1px 7px; border-radius:10px }
+#review-panel { padding:0; border-radius:14px; overflow-wrap:anywhere }
+#library { display:grid; grid-template-columns:minmax(270px,.72fr) minmax(0,1.28fr) }
+.mark-library { min-width:0; padding:18px; border-right:1px solid var(--line) }
+.queue-heading,.review-stepper,.sentence-playback { display:flex; align-items:center; gap:10px }
+.queue-heading { justify-content:space-between; margin-bottom:12px }
+.queue-heading h2,#mark-detail h2 { font-size:18px }
+.review-stepper span { color:var(--muted); font-size:12px }
+#review-window .mark-row { display:flex; align-items:baseline; gap:8px; width:100%; padding:9px 10px; min-height:3rem; border-radius:6px; line-height:1.4 }
+#review-window .preview { display:block; font-size:14px }
+#review-window .preview mark { color:var(--ink); background:transparent; padding:0; font-weight:700 }
+.mark-row .row-time { width:35px }
+.mark-row .confirmed { color:var(--muted); font-size:12px }
+#marks .mark-row { border:0; border-bottom:1px solid var(--line); border-radius:0 }
+#marks .mark-row[aria-current=true] { background:var(--fill); box-shadow:inset 3px 0 var(--ink) }
+#marks .mark-row:hover { background:var(--fill) }
+#pagination { border:0; margin:0; padding:0; gap:7px; min-height:28px }
+#pagination button { min-width:25px; padding:2px 4px }
+#pagination select { font-variant-numeric:tabular-nums }
+#mark-detail { grid-area:auto; align-self:stretch; scroll-margin-top:72px }
+#mark-detail .item-body { padding:clamp(20px,3vw,38px); background:transparent }
+#mark-detail .back-to-marks { display:none }
+.review-stepper { gap:8px; font-variant-numeric:tabular-nums }
+.review-stepper button { min-width:30px; min-height:28px; padding:1px 7px; font-size:19px; line-height:1 }
+#mark-detail .excerpt { font-size:clamp(21px,2.25vw,28px); margin:22px 0 18px; line-height:1.5; letter-spacing:-.012em }
+#mark-detail .token { padding:0 }
+.sentence-playback { margin-bottom:22px; flex-wrap:wrap }
+.replay-sentence { font-size:13px; font-weight:600; padding:7px 12px }
+#mark-detail .hint { padding-top:15px; border-top:1px solid var(--line); color:var(--ink); font-size:13px }
+#mark-detail .details { margin:6px 0 14px }
+#mark-detail .actions label { display:flex; align-items:center; gap:8px; font-size:13px; flex-wrap:wrap }
+#review-panel .overview { margin:0; padding:12px 18px; border-top:1px solid var(--line) }
+#review-panel .empty { margin:0; background:transparent }
+#review-window:has(#no-matches:not([hidden])) #review-ruler { display:none }
+#lexicon { border-radius:14px }
+@media(max-width:950px) {
+ #listening .deck { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); padding:16px 18px; gap:14px }
+ #listening .episode { gap:10px }
+}
+@media(max-width:760px) {
+ #listening { padding-top:14px }
+ #listening .deck { grid-template-columns:minmax(0,1fr); gap:13px }
+ #listening .episode h1 { max-width:none; font-size:23px }
+ #listening .episode-art { width:58px }
+ .player-shelf { padding:8px 12px }
+ .shelf-toolbar { gap:2px }
+ .study-tabs { margin-top:10px }
+ #library { display:block }
+ .mark-library { border:0; padding:15px }
+ #mark-detail { display:none }
+ #library.reading-mark .mark-library { display:none }
+ #library.reading-mark #mark-detail,#mark-detail .back-to-marks { display:block }
+ #mark-detail .back-to-marks { padding:0 0 6px; border:0; background:transparent; color:var(--muted); font-size:13px }
+ #mark-detail .excerpt { margin:15px 0 }
+}
+
+#lex-groups { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px }
+#lex-groups button { font-size:13px; border-radius:16px; padding:4px 11px }
+#lex-groups button[aria-pressed=true] { color:var(--card); background:var(--ink); border-color:var(--ink) }
+#lex-focus { padding:12px 0; border-top:1px solid var(--line) }
+#lex-focus h3 { font-size:16px }
+#lex-focus p { color:var(--muted); font-size:13px; margin-top:4px }
+#lex-desk { display:grid; grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr); border-top:1px solid var(--line) }
+#lex-list { position:relative; min-width:0; max-height:clamp(270px,47vh,520px); overflow:auto; overscroll-behavior:contain; border-right:1px solid var(--line); scrollbar-gutter:stable }
+.lex-row { display:flex; align-items:baseline; gap:12px; justify-content:space-between; width:100%; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:9px 12px; text-align:left; background:transparent }
+.lex-row span { overflow-wrap:anywhere }
+.lex-row small { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap }
+.lex-row[aria-current=true] { background:var(--fill); box-shadow:inset 3px 0 var(--ink) }
+#lex-detail { min-width:0 }
+#lex-detail .lex-item { display:block; border:0; padding:17px clamp(16px,2.5vw,32px) }
+#lex-detail .lex-example { margin:14px 0; max-height:40vh; overflow:auto }
+@media(max-width:680px){
+ #lex-desk { grid-template-columns:1fr }
+ #lex-list { max-height:160px; border-right:0; border-bottom:1px solid var(--line) }
+ #lex-detail .lex-item { padding:14px 0 }
+}
+
+.lex-jump { padding:0 2px; border:0; background:transparent; color:var(--ink); font:inherit; text-decoration:underline; text-underline-offset:3px }
+.lex-listening .lex-source + .lex-source { margin-top:4px }
+
+#lex-auto-tools {display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 12px; margin-top:10px}
+#lex-auto-tools label {color:var(--ink);cursor:pointer}
+#lex-auto-state,#lex-auto-tools small {font-size:12px;color:var(--muted)}
+
+/* Interview practice */
+#speaking {
+  width:min(1400px,95%); max-width:none; grid-template-columns:184px minmax(0,1fr);
+  gap:clamp(21px,2.25vw,35px); padding-block:26px 60px;
+}
+.topic-rail { padding:8px 0; top:76px }
+.topic-rail h2 { padding-inline:8px; margin-bottom:15px }
+#topic-list { gap:0 }
+#topic-list details { padding:8px 0; border-bottom:1px solid var(--line) }
+#topic-list summary { display:flex; align-items:center; gap:6px; padding:5px 8px; font-size:12px; font-weight:600; color:var(--muted); list-style:none }
+#topic-list summary::-webkit-details-marker { display:none }
+#topic-list summary::before { content:''; width:5px; height:5px; border:solid currentColor; border-width:1px 1px 0 0; transform:rotate(45deg); margin-right:2px }
+#topic-list details[open] > summary::before { transform:rotate(135deg) }
+#topic-list summary small { margin-left:auto; font-weight:400; font-variant-numeric:tabular-nums }
+#topic-list button { display:flex; gap:6px; align-items:center; width:100%; padding:8px 10px; margin-top:2px; line-height:1.45; border-radius:6px }
+#topic-list button.has-recording::after { content:'✓'; margin-left:auto; color:var(--muted); font-size:12px }
+#topic-list button:hover { background:var(--fill) }
+.speaking-column { grid-template-columns:minmax(0,1fr) clamp(235px,22vw,285px); gap:16px clamp(18px,2vw,30px); align-items:start }
+.answer-desk { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:clamp(20px,2.3vw,34px); min-width:0 }
+.interview-role { font-size:12px; font-weight:600; letter-spacing:.025em; color:var(--muted); margin-bottom:12px }
+.interview-role span { padding:0 5px; opacity:.6 }
+#sp-rounds { margin:0 0 12px; gap:3px }
+#sp-rounds button { font-size:12px }
+#sp-question { font-size:clamp(26px,2.55vw,36px); line-height:1.18; letter-spacing:-.025em }
+#sp-guidance { margin-top:24px; padding-top:16px; border-top:1px solid var(--line) }
+.guide-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.guide-head h2,.speaking-tools h2 { font-size:16px; font-weight:650; letter-spacing:-.02em }
+.hint-controls { display:inline-flex; flex-wrap:wrap; gap:2px; background:var(--fill); border-radius:7px; padding:3px }
+.hint-controls button { padding:4px 8px; border:1px solid transparent; border-radius:5px; color:var(--muted); background:none; font-size:12px }
+.hint-controls button[aria-pressed=true] { color:var(--ink); background:var(--card); border-color:var(--line); font-weight:600 }
+#sp-guide { margin:14px 0 0; padding:0; list-style:none }
+#sp-guide li + li { border-top:1px solid var(--line); margin-top:12px; padding-top:12px }
+#sp-guide strong { font-weight:700 }
+#sp-guide p { font-size:16px; line-height:1.5 }
+#sp-guide small { display:block; color:var(--muted); font-size:12px; line-height:1.5; margin-top:3px }
+.studio[data-hint=keywords] #sp-guide { display:flex; flex-wrap:wrap; gap:7px }
+.studio[data-hint=keywords] #sp-guide li { margin:0; padding:4px 9px; border:1px solid var(--line); border-radius:6px; font-size:14px }
+.studio:not([data-hint=script]) :is(.speaking-extras,#sp-anchor),.studio[data-hint=none] #sp-cue { display:none }
+.speaking-extras { margin-top:20px }
+.speaking-extras details { margin:0; padding:9px 0 1px }
+.speaking-extras details + details { margin-top:7px }
+.speaking-tools { display:grid; gap:12px; position:sticky; top:76px; max-height:calc(100vh - 88px); overflow:auto; min-width:0; scrollbar-width:thin }
+.speaking-tools > * { padding:16px; border:1px solid var(--line); border-radius:10px; background:var(--card); margin:0; min-width:0 }
+.speaking-tools .recorder { display:flex; flex-direction:column; gap:12px; align-items:stretch }
+.rec-controls { align-items:center; justify-content:space-between; gap:5px }
+.rec-controls label { display:flex; gap:4px; align-items:center; color:var(--muted) }
+.metrics { justify-content:space-between; gap:14px; margin:2px 0 }
+.metrics strong { font-size:clamp(26px,2.55vw,33px); font-weight:550 }
+.metrics span { font-size:12px }
+#sp-progress { height:5px }
+#sp-cue { font-size:12px; color:var(--muted); line-height:1.45 }
+#sp-record { width:100%; min-height:38px }
+#sp-record:not(.running)::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-right:8px }
+#sp-record:hover:not(:disabled):not(.running) { background:var(--ink) }
+#sp-msg { margin:0 }
+#sp-empty { margin:10px 0 0; font-size:13px }
+#sp-history { max-width:100%; width:100%; text-overflow:ellipsis }
+#sp-player { max-width:100%; margin:10px 0 5px }
+.review-actions { gap:5px }
+#sp-next { width:100%; white-space:normal; font-size:13px }
+#sp-review-text { grid-column:1; margin:0; padding:14px 20px; scroll-margin-top:72px }
+#sp-review-text > summary { font-weight:600 }
+@media(max-width:1030px){
+  #speaking { grid-template-columns:minmax(0,1fr); gap:14px; width:94% }
+  .topic-rail { position:static; padding:0; max-height:none; overflow:visible }
+  .topic-rail h2,#topic-list { display:none }
+  .compact-topic { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
+  .compact-topic select { min-width:0; max-width:78%; color:var(--ink) }
+}
+@media(max-width:715px){
+  #speaking { padding-top:16px; width:min(94%,570px) }
+  .speaking-column { display:flex; flex-direction:column; align-items:stretch; gap:12px }
+  .answer-desk,.speaking-tools { display:contents }
+  .question-head { order:0; padding:8px 2px 0 }
+  .interview-role { margin-bottom:6px }
+  #sp-rounds { margin-bottom:8px }
+  .speaking-tools .recorder { order:1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px; padding:12px 14px; align-items:center }
+  .rec-controls { grid-column:1/-1; grid-row:1 }
+  .metrics { grid-column:1; grid-row:2; justify-content:flex-start; gap:16px }
+  .metrics strong { font-size:22px }
+  .metrics span { font-size:11px }
+  #sp-record { grid-column:2; grid-row:2; width:auto; min-width:95px }
+  #sp-progress,#sp-cue,#sp-msg { grid-column:1/-1 }
+  #sp-guidance { order:2; margin:0; border:1px solid var(--line); border-radius:10px; padding:16px; background:var(--card) }
+  .review-pane { order:3 }
+  #sp-review-text { order:4 }
+  .speaking-extras { order:5; margin:0; padding-inline:4px }
+  #sp-archive { order:6 }
+}
+
+#sp-notation,#sp-podcast-phrase { color:var(--muted); font-size:12px; margin-top:10px }
+#sp-guide .delivery-mark { color:var(--muted); font-size:.85em; font-weight:550 }
+#sp-guide .personal-detail { color:var(--muted) }
+.studio[data-hint=points] #sp-guide { list-style:disc; padding-left:1.3em }
+.studio[data-hint=points] #sp-guide li { border:0; margin:4px 0; padding:0 }
+.topic-search { display:flex; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:7px; padding:0 7px; margin-bottom:5px; gap:2px }
+.topic-search:focus-within { outline:2px solid var(--accent); outline-offset:1px }
+#sp-search { width:100%; min-width:0; background:none; border:0; color:var(--ink); font:inherit; font-size:13px; padding:7px 2px; outline:0 }
+.topic-search kbd { font:11px var(--sans); color:var(--muted) }
+#sp-match-count { margin:8px 2px; color:var(--muted); font-size:12px }
+#sp-match-list { display:grid; min-width:0; gap:3px }
+#sp-match-list button { width:100%; min-width:0; text-align:left; white-space:normal; padding:7px; background:transparent; border:0 }
+#sp-match-list button:hover,#sp-match-list button:focus-visible { background:var(--tint) }
+#sp-match-list strong,#sp-match-list small { display:block; line-height:1.4 }
+#sp-match-list strong { font-size:13px }
+#sp-match-list small { font-size:12px; color:var(--muted); margin-top:3px }
+#sp-question:focus { outline:none }
+@media(max-width:1030px){
+ .topic-rail { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px }
+ .topic-search { flex:1 1 170px; margin:0 }
+ #sp-matches { flex-basis:100%; max-height:40vh; overflow:auto }
+ .searching .compact-topic { display:none }
+}
+
+/* Detail pass: shared controls, alignment and the interview desk */
+:root { --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") }
+body { text-rendering:optimizeLegibility; font-kerning:normal }
+.app-bar .wrap { width:min(1400px,95%) }
+.work-home { max-width:1140px }
+select { -webkit-appearance:none; appearance:none; padding-right:26px; background-image:var(--chevron); background-repeat:no-repeat; background-position:right 9px center; text-overflow:ellipsis }
+select:hover { background-color:var(--fill) }
+/* Earlier rules reset select padding with a shorthand; keep room for the chevron everywhere. */
+nav select,.lex-actions select,.actions select,.lex-tools select,.chapter-picker select,.topic-line select,.phonics-row select,.compact-topic select { padding-right:26px }
+progress { -webkit-appearance:none; appearance:none; border:0; border-radius:3px; overflow:hidden; background:var(--tint) }
+progress::-webkit-progress-bar { background:var(--tint) }
+progress::-webkit-progress-value { background:var(--accent); border-radius:3px }
+.switch { display:inline-flex; align-items:center; gap:6px }
+.switch input { margin:0 }
+#listening .controls button,#listening .speed select { min-height:32px; height:32px }
+#listening .speed select { padding-right:24px }
+
+/* One disclosure style for every collapsible row */
+:is(.speaking-extras,.speaking-tools,#sp-report,.overview,.lex-context) summary,#sp-review-text > summary { display:flex; align-items:center; gap:8px; list-style:none; width:auto }
+:is(.speaking-extras,.speaking-tools,#sp-report,.overview,.lex-context) summary::-webkit-details-marker,#sp-review-text > summary::-webkit-details-marker { display:none }
+:is(.speaking-extras,.speaking-tools,#sp-report,.overview,.lex-context) summary::before,#sp-review-text > summary::before { content:''; flex:none; width:5px; height:5px; margin:0 2px 0 1px; border:solid var(--muted); border-width:1.5px 1.5px 0 0; transform:rotate(45deg) }
+:is(.speaking-extras,.speaking-tools,#sp-report,.overview,.lex-context) details[open] > summary::before,#sp-review-text[open] > summary::before,details.overview[open] > summary::before { transform:translateY(-2px) rotate(135deg) }
+
+/* Question rail */
+.topic-rail h2 { padding-inline:10px; margin-bottom:12px; font-size:15px; letter-spacing:-.01em }
+.topic-search { padding:0 8px 0 10px; margin-bottom:8px; border-radius:8px }
+.topic-search kbd { padding:0 5px; border:1px solid var(--line); border-radius:4px; line-height:1.6; white-space:nowrap }
+#topic-list details { padding:6px 0 }
+#topic-list details:last-child { border-bottom:0 }
+#topic-list summary { padding:6px 10px; border-radius:6px; letter-spacing:.01em }
+#topic-list summary:hover { color:var(--ink) }
+#topic-list summary::before { margin:0 3px 0 1px; border-width:1.5px 1.5px 0 0 }
+#topic-list details[open] > summary::before { transform:translateY(-2px) rotate(135deg) }
+#topic-list summary small { font-size:11px; min-width:1.4em; text-align:right }
+#topic-list button { padding:7px 10px 7px 22px; margin-top:1px; font-size:13.5px; line-height:1.4; align-items:baseline }
+#topic-list button:hover { color:var(--ink) }
+#topic-list button[aria-current=true] { color:var(--ink); font-weight:600 }
+#topic-list button.has-recording::after { font-size:11px }
+#sp-match-count { margin:8px 10px }
+#sp-match-list button { padding:8px 10px; border-radius:6px }
+
+/* Question and guidance */
+.speaking-column { grid-template-rows:auto 1fr }
+.speaking-tools { grid-column:2; grid-row:1 / span 2 }
+.interview-role { margin-bottom:14px; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase }
+#sp-rounds { display:flex; margin:0 0 14px; gap:2px }
+#sp-rounds button { padding:4px 10px; border-radius:6px; color:var(--muted) }
+#sp-rounds [aria-pressed=true] { color:var(--ink); font-weight:600 }
+#sp-question { max-width:46ch; text-wrap:pretty }
+#sp-anchor { margin-top:16px; padding:2px 0 2px 12px; border-left:2px solid var(--line); font-size:13px; line-height:1.5 }
+#sp-guidance { margin-top:26px; padding-top:18px }
+.guide-head { min-height:32px }
+.hint-controls { border-radius:8px }
+.hint-controls button { padding:4px 10px; border-radius:6px; line-height:1.5 }
+.hint-controls button:hover { background:none; color:var(--ink) }
+.hint-controls button[aria-pressed=true] { box-shadow:0 1px 2px #0000000f }
+#sp-notation { margin-top:8px; letter-spacing:.01em }
+#sp-guide { margin-top:16px; counter-reset:beat }
+#sp-guide li { counter-increment:beat }
+.studio[data-hint=script] #sp-guide li { display:grid; grid-template-columns:1.5em minmax(0,1fr); column-gap:6px }
+.studio[data-hint=script] #sp-guide li::before { content:counter(beat); grid-row:1 / span 2; padding-top:.32em; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums }
+.studio[data-hint=script] #sp-guide li > * { grid-column:2 }
+#sp-guide li + li { margin-top:14px; padding-top:14px }
+#sp-guide p { max-width:68ch; font-size:16.5px; line-height:1.6; letter-spacing:-.005em }
+#sp-guide small { margin-top:4px; font-size:12.5px }
+#sp-guide .delivery-mark { padding-inline:1px; font-weight:500; opacity:.8 }
+#sp-guide .personal-detail { font-style:normal; padding:1px 5px; border-radius:4px; background:var(--fill); font-size:.92em }
+.studio[data-hint=keywords] #sp-guide { gap:8px }
+.studio[data-hint=keywords] #sp-guide li { padding:5px 11px; border-radius:7px; background:var(--fill); border-color:transparent; line-height:1.45 }
+.studio[data-hint=points] #sp-guide { padding-left:1.25em }
+.studio[data-hint=points] #sp-guide li { margin:7px 0; padding-left:2px; font-size:15px; line-height:1.6 }
+.studio[data-hint=points] #sp-guide li::marker { color:var(--muted) }
+#sp-podcast-phrase { margin:14px 0 0 27px }
+.speaking-extras { margin-top:22px; border-top:1px solid var(--line) }
+.speaking-extras details,.speaking-extras details + details { margin:0; padding:0; border-top:0; border-bottom:1px solid var(--line) }
+.speaking-extras details:last-child { border-bottom:0 }
+.speaking-extras summary { padding:10px 0; color:var(--ink); font-size:13px }
+.speaking-extras summary:hover { color:var(--accent) }
+.speaking-extras details > :not(summary) { margin:0 0 12px 16px }
+.speaking-extras details > p { line-height:1.6 }
+#sp-alternate-text { font:16px/1.45 var(--reading); color:var(--ink) }
+.speaking-extras .links { margin-top:0 }
+.phonics-row { gap:8px }
+.phonics-row select { min-width:150px }
+
+/* Recorder and playback */
+.speaking-tools > * { padding:16px 16px 18px }
+.rec-controls { font-size:12px }
+.rec-controls select,#sp-history { font-size:12px; padding:4px 26px 4px 9px }
+.metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:4px 0 2px }
+.metrics strong { font-variant-numeric:tabular-nums; letter-spacing:-.03em; line-height:1.15 }
+.metrics span { margin-top:2px }
+#sp-progress { height:4px; margin:4px 0 0 }
+#sp-cue { min-height:1.45em }
+#sp-record { min-height:38px; border-radius:8px; font-size:14px }
+#sp-record.running { box-shadow:inset 0 0 0 1.5px var(--ink) }
+#sp-record.running::before { width:8px; height:8px; margin-right:8px; animation:rec-pulse 1.4s ease-in-out infinite }
+@keyframes rec-pulse { 50% { opacity:.35 } }
+@media(prefers-reduced-motion:reduce){ #sp-record.running::before { animation:none } }
+.review-pane .topic-line { gap:10px }
+#sp-history { margin:0; padding-block:6px }
+#sp-player { display:block; width:100%; height:36px; margin:12px 0 10px }
+.review-actions { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center }
+#sp-analyze,#sp-next { min-height:34px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font-size:13px; font-weight:600 }
+#sp-analyze:hover:not(:disabled),#sp-next:hover:not(:disabled) { background:var(--fill) }
+#sp-next { margin-top:8px; background:var(--tint); border-color:transparent }
+#sp-next:hover:not(:disabled) { background:var(--line) }
+#sp-remove { border:0; background:none; padding:6px 4px; color:var(--muted); font-size:12px }
+#sp-remove:hover:not(:disabled) { background:none; color:var(--record-indicator) }
+#sp-review-msg,#sp-msg { font-size:12px; line-height:1.45 }
+.speaking-tools .archive { padding-block:12px }
+.archive summary { font-size:13px; color:var(--muted) }
+#archive-list button { font-size:12px; line-height:1.45; padding:7px 10px }
+
+/* Written review of one take */
+#sp-review-text { padding:4px clamp(20px,2.3vw,34px) }
+#sp-review-text > summary { padding:12px 0; font-size:14px }
+#sp-review-text[open] { padding-bottom:20px }
+#sp-report { font-size:14px; line-height:1.6 }
+#sp-report > h3 { margin:18px 0 8px; font-size:13px; font-weight:600; color:var(--muted); letter-spacing:.02em }
+#sp-report > h3:first-child { margin-top:6px }
+#sp-report > p { margin:2px 0 }
+#sp-report > small { display:block; margin-top:10px; color:var(--muted); font-size:12px; line-height:1.5 }
+#sp-report .jump,#sp-report .utterance button { margin:8px 6px 0 0; padding:2px 8px; border-radius:6px; background:var(--fill); border-color:transparent; color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums }
+#sp-report .jump:hover,#sp-report .utterance button:hover { background:var(--tint) }
+#sp-report .phonics { margin-top:16px; padding-top:0 }
+#sp-report .phonics summary { padding:10px 0; font-size:13px; color:var(--ink) }
+#sp-report .phonics > small { display:block; margin-bottom:8px }
+#sp-report .utterance { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 12px; align-items:baseline; padding:12px 0 }
+#sp-report .utterance button { grid-column:1; margin:0 }
+#sp-report .utterance > :not(button) { grid-column:2; margin:0 }
+#sp-report .utterance span { font-size:15px; line-height:1.55 }
+#sp-report .utterance .suggestion { margin-top:3px; padding-left:10px; border-left:2px solid var(--line); color:var(--ink); line-height:1.55 }
+#sp-report .utterance small { display:block; color:var(--muted); font-size:12px }
+#sp-report .phonics .utterance p { font:12px/1.6 ui-monospace,"SF Mono",monospace; color:var(--muted) }
+
+@media(max-width:1030px){
+  .topic-rail h2,#topic-list { display:none }
+  .topic-search { margin:0 }
+  .compact-topic select { padding-block:6px }
+}
+@media(max-width:715px){
+  .speaking-tools .recorder { padding:14px 16px }
+  .metrics { display:flex }
+  #sp-guidance { margin:0; padding:16px }
+  .speaking-extras { margin:0; border-top:0 }
+}
+#mark kbd { border-color:currentColor; opacity:.65 }
+.brand-name { display:inline-flex; align-items:center; gap:9px; font-size:17px; letter-spacing:.08em }
+#brand-mark { width:26px; height:26px; border-radius:6.5px; display:block }
+/* The app only scrolls vertically: no sideways drift or bounce from a slanted swipe, and inner lists don't drag the page behind them. */
+html { overflow-x:clip; overscroll-behavior-x:none }
+body { overflow-x:clip; overscroll-behavior-x:none; touch-action:pan-y }
+.topic-rail,.speaking-tools,#lex-list,#lex-detail .lex-example,#sp-matches { overflow-x:hidden; overscroll-behavior:contain }
+/* Inside the Mac app the window toolbar carries the title and module tabs, so the page header goes away. */
+html.native-chrome .app-bar { display:none }
+html.native-chrome :is(#lexicon,#mark-detail,.studio h1,#sp-review-text) { scroll-margin-top:16px }
+@media(min-width:1031px){ html.native-chrome :is(.topic-rail,.speaking-tools) { top:14px; max-height:calc(100vh - 28px) } }
+
+/* Catalogue pages: every listening material and speaking scenario as a card. */
+.shelf { max-width:1140px; padding-top:34px; padding-bottom:48px }
+.shelf .page-heading { margin-bottom:22px }
+.shelf-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:14px }
+.shelf-card { display:flex; gap:16px; align-items:flex-start; text-align:left; padding:16px; border-radius:14px; background:var(--card); border:1px solid var(--line); min-width:0 }
+.shelf-card:hover { background:var(--card); border-color:var(--muted) }
+.shelf-card[aria-current=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.shelf-art { flex:none; width:84px; height:84px; border-radius:10px; overflow:hidden; background:var(--tint); display:grid; place-items:center; font-size:26px; color:var(--muted) }
+.shelf-art img { width:100%; height:100%; object-fit:cover; display:block }
+.shelf-text { display:grid; gap:5px; min-width:0; flex:1 }
+.shelf-text strong { font-size:16px; line-height:1.3; letter-spacing:-.01em; text-wrap:pretty }
+.shelf-by { color:var(--muted); font-size:13px; line-height:1.45 }
+.shelf-text small { color:var(--muted); font-size:12px }
+.shelf-text progress { width:100%; height:4px; margin-top:5px }
+.shelf-tags { display:flex; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--muted) }
+.shelf-tags span { padding:1px 7px; border-radius:99px; background:var(--tint); white-space:nowrap }
+.shelf-tags .shelf-current { background:var(--accent); color:var(--card) }
+.shelf-note { margin:22px 2px 0; color:var(--muted); font-size:13px }
+.crumb { grid-column:1 / -1; margin:-6px 0 -4px }
+.crumb .text-action,.home-actions .text-action { padding-inline:2px; color:var(--muted); font-size:13px }
+.home-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+.scenario-switch { display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 8px; width:100%; text-align:left; padding:8px 10px; margin-bottom:12px; border-radius:9px }
+.scenario-switch small { grid-column:1 / -1; color:var(--muted); font-size:11px; letter-spacing:.06em }
+.scenario-switch span { font-size:13.5px; font-weight:650; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.scenario-switch i { font-style:normal; color:var(--muted); grid-row:2; grid-column:2 }
+#video-stage { background:#000; border-radius:14px 14px 0 0; overflow:hidden }
+#video-stage video { display:block; width:100%; max-height:min(42vh,440px); background:#000 }
+html[data-media=video] .episode-art { display:none }
+.boot-error { margin:40px auto; max-width:560px; padding:16px 20px; border:1px solid var(--line); border-radius:12px; background:var(--card) }
+/* Slim transport shown once the listening player has scrolled away. */
+#mini-player { position:fixed; top:56px; left:0; right:0; z-index:4; background:var(--card); border-bottom:1px solid var(--line); box-shadow:0 6px 18px -14px #0006 }
+html.native-chrome #mini-player { top:0 }
+.mini-inner { width:min(1140px,93%); margin:0 auto; height:46px; display:flex; align-items:center; gap:14px; min-width:0 }
+#mini-play { width:34px; height:30px; padding:0; flex:none; font-size:12px }
+.mini-time { flex:none; color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums }
+.mini-time strong { color:var(--ink); font-size:14px; font-weight:600 }
+#mini-title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:13px }
+#mini-resume { flex:none; font-size:12px; height:30px }
+#mini-mark { flex:none; display:inline-flex; align-items:center; gap:8px; height:30px; padding:0 12px; font-size:12px; font-weight:550; border:0; background:var(--accent); color:var(--card) }
+#mini-mark kbd { border-color:currentColor; opacity:.65 }
+@media(max-width:560px){ #mini-title { display:none } .mini-time { flex:1 } }
+/* In the Mac app the toolbar's back button and the window subtitle replace the in-page way back. */
+html.native-chrome :is(.crumb,.scenario-switch) { display:none }
+html.native-chrome :is(#lexicon,#mark-detail) { scroll-margin-top:62px }
+
+/* One type scale across pages: page title 28, serif display 28 (34 on the home hero), section 18, card 16, rail 15. Headings share weight 650;
+   a material's title is set heavier than a question, which is read rather than scanned. */
+.page-heading h1 { font-size:28px; font-weight:700; letter-spacing:-.02em }
+#material-title,#sp-question { font-size:28px; line-height:1.18 }
+#material-title { font-weight:550 }
+#sp-question { font-weight:500 }
+#home-title { font-size:34px; font-weight:550; line-height:1.12 }
+#home-topic { font-size:20px; font-weight:650 }
+.recent-study h2,#lex-title,#review-title,#mark-detail .entry-head h2 { font-size:18px; font-weight:650; letter-spacing:-.01em }
+#lex-group-name { font-size:16px; font-weight:650 }
+#lex-detail h3 { font-size:22px; font-weight:650; letter-spacing:-.015em }
+#rail-title { font-size:15px; font-weight:650 }
+.shelf-text strong { font-weight:650 }
+/* Coach tidy-up controls: actions on one line, the fine print on its own. */
+#lex-auto-tools small { flex-basis:100%; color:var(--muted) }
+/* Persona: the speaker's role card stays in sight above every question; open it for traits, positions and what has been said. */
+#sp-persona { margin:0 0 18px; border:1px solid var(--line); border-radius:10px; background:var(--tint) }
+#sp-persona > summary { display:flex; align-items:baseline; gap:10px; padding:9px 14px; list-style:none; cursor:pointer; font-size:13px }
+#sp-persona > summary::-webkit-details-marker { display:none }
+#sp-persona > summary span { flex:none; font-size:11px; font-weight:650; letter-spacing:.08em; color:var(--muted) }
+#sp-persona > summary em { font-style:normal; line-height:1.5 }
+#sp-persona-body { padding:2px 14px 14px; display:grid; gap:14px; font-size:13px; line-height:1.6 }
+#sp-persona-body h3 { font-size:12px; font-weight:650; color:var(--muted); margin:0 0 5px; letter-spacing:.02em }
+#sp-persona-body ul { margin:0; padding-left:1.15em; display:grid; gap:3px }
+#sp-persona-body p { margin:6px 0 0 }
+.persona-traits { list-style:none; padding:0 !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px !important }
+.persona-traits strong { font-weight:650 }
+.persona-traits span { margin-left:7px; color:var(--muted); font-size:12px }
+.persona-traits p { margin:2px 0 0 !important; color:var(--muted) }
+.persona-avoid span { padding:1px 7px; border-radius:99px; background:var(--card); border:1px solid var(--line); font-size:12px; white-space:nowrap }
+/* Connected conversation: where this turn sits, what it grows out of, what the interviewer is doing. */
+#sp-thread { margin:0 0 16px; padding:11px 14px 12px; border-left:3px solid var(--accent); background:var(--tint); border-radius:0 10px 10px 0 }
+.thread-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; font-weight:600; color:var(--muted) }
+.thread-steps { display:flex; gap:6px }
+.thread-steps button { font-size:12px; padding:3px 10px }
+.thread-steps button:disabled { opacity:.4 }
+#sp-thread-notes { display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 14px; margin:9px 0 0; font-size:13px; line-height:1.55 }
+#sp-thread-notes dt { color:var(--muted); white-space:nowrap }
+#sp-thread-notes dd { margin:0 }
+#sp-thread-notes strong { font-weight:650 }
+#thread-list { margin-bottom:6px }
+#thread-list button { display:grid; gap:1px; text-align:left }
+#thread-list button small { color:var(--muted); font-size:11.5px; font-weight:400 }
+@media(max-width:715px){ .persona-traits { grid-template-columns:minmax(0,1fr) } #sp-thread-notes { grid-template-columns:minmax(0,1fr); gap:1px 0 } #sp-thread-notes dt { margin-top:6px } }
+/* The conversation list in the rail takes the same shape as a topic group. */
+#thread-list details { padding:6px 0; border-bottom:1px solid var(--line) }
+#thread-list summary { display:flex; align-items:center; gap:6px; padding:6px 10px; font-size:12px; font-weight:600; color:var(--ink); list-style:none; border-radius:6px; letter-spacing:.01em }
+#thread-list summary::-webkit-details-marker { display:none }
+#thread-list summary::before { content:''; width:5px; height:5px; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); margin:0 3px 0 1px }
+#thread-list details[open] > summary::before { transform:translateY(-2px) rotate(135deg) }
+#thread-list summary small { margin-left:auto; font-weight:400; font-size:11px; color:var(--muted); min-width:1.4em; text-align:right }
+#thread-list button { width:100%; border:0; background:none; color:var(--muted); padding:7px 10px 7px 22px; margin-top:1px; font-size:13.5px; line-height:1.4; border-radius:6px; white-space:normal }
+#thread-list button:hover { background:var(--fill); color:var(--ink) }
+#thread-list button[aria-current=true] { background:var(--tint); color:var(--ink); font-weight:600 }
+@media(max-width:1030px){ #thread-list { display:none } }
+/* Review of one take: scores, the take itself with every word marked, then pages for practice points and wording. */
+.rv-scores { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 10px }
+.rv-scores div { min-width:74px; padding:9px 14px 8px; border:1px solid var(--line); border-radius:10px; display:grid; gap:1px }
+.rv-scores strong { font-size:24px; font-weight:600; letter-spacing:-.02em; line-height:1.1; font-variant-numeric:tabular-nums }
+.rv-scores span { font-size:12px; color:var(--muted) }
+.rv-scores .low strong { color:#c2410c }
+.rv-facts { margin:0; color:var(--muted); font-size:13px }
+.rv-lead { margin:6px 0 0; font-size:14px; font-weight:600 }
+.rv-tabs { margin:16px 0 14px; max-width:340px }
+.rv-text { margin:0; font-family:Georgia,'Times New Roman',serif; font-size:17.5px; line-height:2.05 }
+.rv-w { all:unset; cursor:pointer; padding:1px 1px; border-radius:4px; font:inherit }
+span.rv-w,i.rv-w { cursor:default }
+.rv-w:hover,.rv-w[aria-current] { box-shadow:0 0 0 1.5px var(--accent) }
+.rv-w.bad { background:rgba(220,60,50,.24) }
+.rv-w.weak { background:rgba(234,170,40,.30) }
+.rv-w.extra { background:rgba(120,120,120,.22) }
+.rv-w.omitted { color:var(--muted); text-decoration:line-through }
+.rv-w.name { color:var(--muted) }
+.rv-w.flat { border-bottom:2px dotted var(--muted); border-radius:4px 4px 0 0 }
+.rv-pause,.rv-skip { font-family:var(--sans,system-ui); font-size:11px; font-style:normal; margin-left:4px; padding:1px 5px; border-radius:99px; vertical-align:middle; white-space:nowrap }
+.rv-pause { background:rgba(234,170,40,.30) }
+.rv-skip { color:#c2410c; font-size:14px; padding:0 2px }
+.rv-detail { position:sticky; bottom:8px; margin:14px 0 10px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); box-shadow:0 6px 20px -14px #0008; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; font-size:13.5px }
+.rv-detail strong { font-size:16px; font-weight:650 }
+.rv-detail span { color:var(--muted) }
+.rv-detail p { flex-basis:100%; margin:2px 0 0 }
+.rv-detail small { flex-basis:100%; color:var(--muted) }
+.rv-legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--muted) }
+.rv-legend span { display:inline-flex; align-items:center; gap:6px }
+.rv-legend i.rv-w { width:18px; height:13px; padding:0; display:inline-block }
+.rv-legend i.rv-w.omitted::before { content:'ab'; font-size:11px }
+.rv-legend i.rv-w.name::before { content:'Ab'; font-size:11px; font-style:normal }
+.rv-legend i.rv-w.omitted,.rv-legend i.rv-w.name { width:auto; height:auto }
+.rv-group { padding:12px 0; border-top:1px solid var(--line) }
+.rv-group:first-child { border-top:0; padding-top:0 }
+.rv-group h3 { margin:0 0 3px; font-size:15px; font-weight:650; color:var(--ink) }
+.rv-group p { margin:0 0 8px; font-size:12.5px; color:var(--muted) }
+.rv-chips { display:flex; flex-wrap:wrap; gap:6px }
+.rv-chip { font-size:13px; padding:4px 10px; border-radius:99px; border:1px solid var(--line); background:none }
+button.rv-chip:hover { border-color:var(--accent); background:none }
+.rv-chip.bad { background:rgba(220,60,50,.18) } .rv-chip.weak { background:rgba(234,170,40,.22) } .rv-chip.omitted { color:var(--muted); text-decoration:line-through }
+#sp-report > small { display:block; margin-top:14px; color:var(--muted) }
+/* Practice and review share the answer desk: one is the prompt to speak from, the other the selected take with its marks. */
+.view-switch { margin:16px 0 0; max-width:220px }
+.view-switch button:disabled { opacity:.45 }
+.studio[data-view=review] :is(#sp-guidance,.speaking-extras) { display:none }
+.studio:not([data-view=review]) #sp-review-text { display:none }
+.studio[data-view=review] #sp-review-text > summary { display:none }
+.studio[data-view=review] #sp-review-text { padding-top:18px }
+/* Fewer controls on the answer desk: the other wording sits under the question, the tip and sources are plain lines,
+   and the review is part of the same card as the question it belongs to. */
+#sp-alternate { margin:10px 0 0; display:flex; gap:10px; align-items:baseline; color:var(--muted) }
+#sp-alternate > span:first-child,.topic-notes p > span:first-child { flex:none; font-size:11.5px; font-weight:600; letter-spacing:.04em; color:var(--muted) }
+#sp-alternate-text { font:15px/1.45 var(--reading,Georgia,serif); color:var(--ink) }
+.topic-notes { margin-top:20px; padding-top:14px; border-top:1px solid var(--line); display:grid; gap:8px }
+.topic-notes p { margin:0; display:flex; gap:12px; align-items:baseline; font-size:13px; line-height:1.6; color:var(--ink) }
+.topic-notes .topic-sources { color:var(--muted) }
+.topic-notes .links { display:flex; flex-wrap:wrap; gap:4px 14px; margin:0; font-size:12.5px }
+.topic-notes .links span { color:var(--muted) }
+.answer-desk #sp-review-text { grid-column:auto; margin:20px 0 0; padding:20px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; box-shadow:none }
+.studio[data-view=review] .answer-desk #sp-review-text { padding-top:20px }
+
+/* ── One console per page (2.22) ─────────────────────────────────────────────────────────────────────────────
+   Each page keeps a single raised surface, the thing you operate: the player on a listening page, the recorder
+   dock on a speaking page. Everything you read (segments, marks, vocabulary, the question, the script, a review)
+   sits flat on the window, separated by hairlines and type. Second-level choices are text tabs, never boxes. */
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* Listening: the shelf under the transport carries two toggles and one settings disclosure. */
+.shelf-toolbar { gap:14px }
+.shelf-toolbar #blind-toggle { border:1px solid var(--line); color:var(--ink); padding:4px 10px }
+.shelf-toolbar #blind-toggle[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--card) }
+.shelf-toolbar .shelf-settings { margin-left:auto }
+#lex-auto-settings { margin-top:10px; align-items:center }
+#lex-auto-settings small { flex-basis:100%; color:var(--muted); font-size:12px }
+#lex-auto-settings label { cursor:pointer }
+
+/* Listening: segments, marks and vocabulary are three flat pages under one row of tabs. */
+.study-tabs { margin:22px 0 0 }
+#study-content[data-blind=true] :is(#listen-review,#listen-vocab,#review-panel,#lexicon) { display:none }
+#chapter-panel,#review-panel,#lexicon { background:none; border:0; border-radius:0; box-shadow:none; padding:0 }
+#chapter-list { display:grid; padding-top:6px }
+#chapter-list h3 { margin:18px 0 4px; font-size:12px; font-weight:650; letter-spacing:.04em; color:var(--muted) }
+.chapter-row { display:grid; grid-template-columns:4.2em minmax(0,1fr) auto; gap:2px 12px; align-items:baseline; text-align:left; width:100%; padding:12px 10px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none }
+.chapter-row:hover { background:var(--fill) }
+.chapter-row[aria-current=true] { background:var(--tint) }
+.chapter-row time,.chapter-row .chapter-length { color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums }
+.chapter-row strong { font-size:15px; font-weight:650; letter-spacing:-.005em }
+.chapter-row small { grid-column:2; color:var(--muted); font-size:13px; line-height:1.55; max-width:78ch }
+.chapter-row[aria-current=true] time::before { content:'▶ '; color:var(--ink) }
+#library { border-bottom:1px solid var(--line) }
+.mark-library { padding:16px 22px 18px 0 }
+.queue-heading { margin-bottom:6px; gap:14px }
+.queue-heading .segments { flex:1; max-width:250px; margin:0 }
+#mark-detail { padding-top:6px }
+#mark-detail .entry-head h2 { display:none }
+#mark-detail .entry-head { justify-content:flex-end }
+#review-panel .overview { padding:12px 0 0; border-top:0 }
+#review-panel .empty { padding:56px 12px; border-bottom:1px solid var(--line) }
+#lexicon { padding-top:18px }
+#lexicon .lex-tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px }
+#lexicon .lex-tools input { width:240px }
+#lex-auto-tools { display:inline-flex; align-items:center; gap:10px; margin:0 0 0 auto }
+#lex-run { padding:4px 10px; font-size:12.5px }
+#lex-info { margin-top:12px }
+
+/* Speaking: the rail, then one flat column; recording and playback live in a dock at the bottom of that column. */
+#speaking { grid-template-columns:200px minmax(0,1fr); padding-bottom:0; align-items:stretch }
+.topic-rail { align-self:start }
+.speaking-column { display:flex; flex-direction:column; gap:0; min-height:calc(100vh - 26px); min-width:0 }
+.answer-desk { background:none; border:0; border-radius:0; padding:6px 0 28px; max-width:900px; width:100% }
+#sp-persona { margin:0 0 20px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none }
+#sp-persona > summary { padding:0 0 12px; color:var(--muted) }
+#sp-persona > summary em { color:var(--ink) }
+#sp-persona > summary::after { content:''; flex:none; align-self:center; width:5px; height:5px; margin-left:auto; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+#sp-persona[open] > summary::after { transform:translateY(1px) rotate(225deg) }
+#sp-persona-body { padding:2px 0 16px }
+#sp-thread { padding:2px 0 2px 14px; border-left:2px solid var(--line); background:none; border-radius:0; margin-bottom:18px }
+#sp-rounds { margin:0 0 12px }
+.desk-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin-top:22px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+.desk-bar .view-switch { margin:0; flex:0 0 190px }
+.desk-options { display:flex; align-items:center; gap:2px; font-size:13px }
+.desk-options > span { margin-right:8px; color:var(--muted); font-size:12px }
+.desk-options button { border:0; background:none; padding:4px 10px; border-radius:6px; color:var(--muted); font-size:13px }
+.desk-options button:hover:not(:disabled) { color:var(--ink) }
+.desk-options button[aria-pressed=true] { background:var(--tint); color:var(--ink); font-weight:600 }
+.studio[data-view=review] #sp-hints,.studio:not([data-view=review]) #sp-pages,#sp-pages:empty { display:none }
+#sp-guidance { margin-top:0; padding-top:18px; border-top:0 }
+#sp-guide { margin-top:0 }
+#sp-notation { margin-top:16px; color:var(--muted); font-size:12px }
+.answer-desk #sp-review-text { margin:0; padding:18px 0 0; border:0 }
+.studio[data-view=review] .answer-desk #sp-review-text { padding-top:18px }
+.answer-desk .archive { margin-top:18px; padding-top:12px; border-top:1px solid var(--line) }
+.answer-desk .archive summary { display:flex; align-items:center; gap:8px; list-style:none; cursor:pointer }
+.answer-desk .archive summary::-webkit-details-marker { display:none }
+.answer-desk .archive summary::before { content:''; width:5px; height:5px; border:solid var(--muted); border-width:1.5px 1.5px 0 0; transform:rotate(45deg) }
+.answer-desk .archive[open] summary::before { transform:translateY(-2px) rotate(135deg) }
+#archive-list { display:grid; gap:4px; margin-top:8px; justify-items:start }
+.speaking-dock { position:sticky; bottom:0; z-index:3; margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 0 16px; background:var(--bg); border-top:1px solid var(--line) }
+.speaking-dock #sp-record { flex:none; width:auto; min-width:128px; min-height:36px; margin:0; padding:0 18px }
+.speaking-dock #sp-clock { font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.01em }
+.speaking-dock #sp-record:not(.running) + #sp-clock { display:none }
+.speaking-dock #sp-empty { margin:0; color:var(--muted); font-size:13px }
+.speaking-dock #sp-result { display:flex; flex:1 1 420px; align-items:center; flex-wrap:wrap; gap:8px 10px; min-width:0; margin:0; padding-left:14px; border-left:1px solid var(--line) }
+.speaking-dock #sp-history { flex:0 1 215px; min-width:0; margin:0; font-size:12.5px; padding:6px 26px 6px 10px }
+.speaking-dock #sp-player { flex:1 1 200px; min-width:180px; max-width:330px; width:auto; height:34px; margin:0 }
+.speaking-dock #sp-analyze,.speaking-dock #sp-next { flex:none; min-height:34px; margin:0; padding:0 14px }
+.speaking-dock #sp-remove { flex:none; margin-left:auto }
+.speaking-dock #sp-msg { flex-basis:100%; margin:-2px 0 0; color:var(--muted) }
+.speaking-dock #sp-msg:empty { display:none }
+.speaking-dock:has(#sp-record.running) :is(#sp-result,#sp-empty) { display:none }
+html.native-chrome :is(.studio h1,#sp-view) { scroll-margin-top:18px }
+
+/* Speaking review: scores as one line of figures; the word detail stays at the top of the text while it scrolls. */
+.rv-scores { gap:8px 30px; margin:2px 0 8px }
+.rv-scores div { min-width:0; padding:0; border:0; border-radius:0; display:flex; align-items:baseline; gap:7px }
+.rv-scores strong { font-size:28px }
+.rv-scores span { font-size:12.5px }
+.rv-pane { margin-top:18px }
+.rv-detail { top:10px; bottom:auto; z-index:2; margin:0 0 12px; box-shadow:none; background:var(--fill); border-color:transparent }
+.rv-legend { margin-top:16px }
+
+/* Catalogue: the open item is named by its tag, not by a heavier frame. */
+.shelf-card[aria-current=true] { box-shadow:none }
+@media(max-width:1030px){ #speaking { grid-template-columns:minmax(0,1fr) } .speaking-dock #sp-result { padding-left:0; border-left:0 } }
+/* The dock is one row as wide as the text above it; it only wraps when the window is narrow. */
+.speaking-column { align-items:stretch }
+.speaking-dock { width:100%; max-width:900px }
+.speaking-dock #sp-next { width:auto; white-space:nowrap }
+.speaking-dock #sp-result { flex-wrap:nowrap }
+.speaking-dock #sp-player { flex:1 1 150px; min-width:150px }
+.speaking-dock #sp-history { flex:0 1 190px }
+.speaking-dock #sp-remove { margin-left:0 }
+@media(max-width:1180px){ .speaking-dock #sp-result { flex-wrap:wrap } }
+.speaking-dock #sp-history { flex:0 0 auto; max-width:240px }
+.speaking-dock #sp-player { flex:1 1 130px; min-width:130px }
+@media(max-width:1180px){ .speaking-dock #sp-result { flex-basis:100%; padding-left:0; border-left:0 } .speaking-dock #sp-remove { margin-left:auto } }
+#lex-auto-settings input[type=checkbox] { width:auto; margin:0 6px 0 0 }
+#review-panel .empty { border-radius:0 }
+/* At the app's usual window width the dock still fits one row: the take picker gives way first. */
+@media(min-width:1001px){
+  .speaking-dock #sp-result { flex:1 1 0; flex-wrap:nowrap; padding-left:14px; border-left:1px solid var(--line) }
+  .speaking-dock #sp-history { flex:0 1 200px; min-width:140px; max-width:200px }
+  .speaking-dock #sp-remove { margin-left:0 }
+}
+
+/* ── Practice status (2.23) ──────────────────────────────────────────────────────────────────────────────────
+   One hue, two fills: a ring once a question has a recording, a filled dot once one of its takes has been reviewed.
+   The same marks appear on the question list, on each connected conversation (ring = some turns, dot = every turn)
+   and as one dot per turn above the question. */
+:root { --done:#2e8b57 }
+@media(prefers-color-scheme:dark){ :root { --done:#62c492 } }
+#topic-list button,#thread-list button { position:relative }
+#topic-list button::before,#thread-list button::before,.rail-legend i { content:''; box-sizing:border-box; width:7px; height:7px; border-radius:50% }
+#topic-list button::before,#thread-list button::before { position:absolute; left:9px; top:14px }
+:is(#topic-list,#thread-list) button[data-state=recorded]::before,.rail-legend i[data-state=recorded] { border:1.5px solid var(--done) }
+:is(#topic-list,#thread-list) button[data-state=reviewed]::before,.rail-legend i[data-state=reviewed] { background:var(--done) }
+.rail-legend { display:flex; align-items:center; gap:6px; margin:14px 10px 4px; color:var(--muted); font-size:12px }
+.rail-legend i { flex:none; display:inline-block }
+.rail-legend i + i,.rail-legend i:nth-of-type(2) { margin-left:12px }
+.thread-bar { justify-content:flex-start; gap:10px 12px }
+.thread-steps { margin-left:auto }
+#sp-thread-pips { display:inline-flex; align-items:center; gap:6px }
+.pip { flex:none; width:9px; height:9px; min-height:0; padding:0; border-radius:50%; border:1.5px solid var(--line); background:none }
+.pip:hover:not(:disabled) { border-color:var(--muted); background:none }
+.pip[data-state=recorded] { border-color:var(--done) }
+.pip[data-state=reviewed] { border-color:var(--done); background:var(--done) }
+.pip[aria-current=true] { box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink) }
+.pip:disabled { opacity:1 }
+@media(max-width:1030px){ .rail-legend { display:none } }
+
+/* ── Reading comfort (2.23) ──────────────────────────────────────────────────────────────────────────────────
+   The app is mostly text, so the text carries less weight and gets more air.
+   Sizes: 12 for metadata, 13–13.5 for Chinese notes, 14 for interface text, 17 for the English you read aloud,
+   26 for a question or a title (32 on the home page). Weights: 400 regular, 500 for labels and the selected item,
+   600 for titles and stressed words; nothing heavier. Chinese text is never letter-spaced tighter than normal,
+   notes run at 1.7 line height, and ink and hairlines are a step softer, most of all in dark mode. */
+:root { --ink:#1d1d1f; --muted:#6b6b70; --line:#dcdcde }
+@media(prefers-color-scheme:dark){ :root { --ink:#e6e6e9; --muted:#9b9ba2; --line:#343437 } }
+p,li,dd,small { line-break:strict }
+.page-heading h1 { font-size:26px; font-weight:600; letter-spacing:0 }
+#home-title { font-size:32px; font-weight:500; line-height:1.16; letter-spacing:-.012em }
+#home-topic { font-size:18px; font-weight:600; line-height:1.4; letter-spacing:0 }
+#home-prompt { font-size:18px; line-height:1.45; letter-spacing:-.005em }
+.recent-study h2 { font-size:17px; font-weight:600; letter-spacing:0 }
+.byline { font-weight:500 }
+.preview mark,#review-window .preview mark { font-weight:600 }
+.segments button[aria-pressed=true] { font-weight:500 }
+/* Question rail */
+#rail-title { font-weight:600; letter-spacing:0 }
+#thread-list summary,#topic-list summary { font-size:12px; font-weight:500; letter-spacing:.02em; color:var(--muted) }
+#topic-list button,#thread-list button { padding:7px 10px 7px 25px; font-size:14px; font-weight:400; line-height:1.45 }
+#topic-list button[aria-current=true],#thread-list button[aria-current=true] { font-weight:500 }
+#thread-list button small { font-size:12px; line-height:1.5 }
+#thread-list button { gap:2px }
+/* Question, context and options */
+#sp-persona > summary span { font-size:12px; font-weight:500; letter-spacing:.04em }
+#sp-persona > summary em { font-size:13.5px; line-height:1.6 }
+#sp-persona-body { font-size:13.5px; line-height:1.7 }
+#sp-persona-body h3 { font-weight:500 }
+.persona-traits strong,#sp-thread-notes strong,.rv-detail strong,.rv-group h3 { font-weight:600 }
+#sp-thread-place { font-size:12px; font-weight:500 }
+#sp-thread-notes { gap:6px 16px; margin-top:10px; font-size:13.5px; line-height:1.7 }
+#sp-question { max-width:40ch; font-size:26px; font-weight:500; line-height:1.28; letter-spacing:-.012em }
+@media(prefers-color-scheme:dark){ #sp-question,#home-title,#material-title { font-weight:400 } }
+#sp-alternate { margin-top:12px; gap:12px }
+#sp-alternate > span:first-child,.topic-notes p > span:first-child { font-size:12px; font-weight:500; letter-spacing:.02em }
+#sp-alternate-text { display:grid; gap:2px; font-size:15px; line-height:1.5; color:color-mix(in srgb,var(--ink) 78%,transparent) }
+.view-switch button { font-weight:500 }
+.desk-options button { font-weight:400 }
+.desk-options button[aria-pressed=true] { font-weight:500 }
+/* The script: paragraphs set apart by space, not rules; stress and pause marks stay quiet. */
+#sp-guide li + li { border-top:0 }
+.studio[data-hint=script] #sp-guide li + li { margin-top:22px; padding-top:0 }
+.studio[data-hint=script] #sp-guide li::before { padding-top:.62em }
+#sp-guide p { max-width:64ch; font-size:17px; line-height:1.75; letter-spacing:0 }
+#sp-guide strong { font-weight:600 }
+#sp-guide .delivery-mark { font-weight:400; opacity:.45 }
+#sp-guide small { display:block; margin-top:5px; font-size:13px; line-height:1.6 }
+.studio[data-hint=points] #sp-guide li { margin:9px 0; font-size:15px; line-height:1.7 }
+.topic-notes p { font-size:13.5px; line-height:1.7 }
+.speaking-dock #sp-record { font-weight:500 }
+#sp-analyze,#sp-next { font-weight:500 }
+/* Review */
+.rv-scores strong { font-size:26px; font-weight:500 }
+.rv-facts { line-height:1.7 }
+.rv-lead { font-weight:500 }
+.rv-text { line-height:1.95 }
+.rv-detail { line-height:1.6 }
+/* Listening */
+#material-title { font-weight:500; letter-spacing:-.012em }
+#clock { font-weight:500 }
+.controls button,#mark,.replay-sentence { font-size:13px; font-weight:500 }
+.study-tabs { gap:28px }
+.study-tabs button { font-size:15px; font-weight:400 }
+.study-tabs button[aria-pressed=true] { font-weight:600 }
+#chapter-list h3 { font-weight:500 }
+.chapter-row { padding:14px 10px; row-gap:4px }
+.chapter-row strong { font-weight:600; letter-spacing:0 }
+.chapter-row small { line-height:1.7 }
+.mark-row .preview { line-height:1.55 }
+.excerpt { line-height:1.5; letter-spacing:-.01em }
+#mark-detail .hint { font-size:13.5px; line-height:1.7 }
+#mark-detail .details { font-size:12.5px; line-height:1.6 }
+#lex-group-name { font-weight:600 }
+#lex-strategy { font-size:13.5px; line-height:1.7 }
+#lex-detail h3 { font-weight:600; letter-spacing:-.01em }
+#lex-detail p { line-height:1.7 }
+.lex-example { line-height:1.6; letter-spacing:-.005em }
+.shelf-text strong { font-weight:600 }
+.shelf-by { line-height:1.5 }
+/* Rail names break evenly instead of leaving one character on a line. */
+#speaking { grid-template-columns:212px minmax(0,1fr) }
+#topic-list button,#thread-list button > span { text-wrap:balance }
+/* Leave the player enough width to keep its timeline at the usual window size. */
+.speaking-dock #sp-record { min-width:112px; padding:0 16px }
+@media(min-width:1001px){ .speaking-dock #sp-history { flex-basis:186px; max-width:186px } .speaking-dock #sp-player { flex:1 1 230px } }
+
+/* The open conversation lists its turns in the rail; the row for the current turn carries the highlight, and the
+   conversation's own row above it stays plain so only one row is marked. */
+.thread-turns { display:grid; margin:1px 0 8px }
+#thread-list .thread-turns button { grid-template-columns:1.7em minmax(0,1fr); gap:0; align-items:baseline; padding:5px 10px 5px 40px; margin-top:0; font-size:13.5px; line-height:1.45 }
+#thread-list .thread-turns button i { font-style:normal; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums }
+#thread-list .thread-turns button::before { left:25px; top:11px; width:6px; height:6px }
+#thread-list button[data-thread][aria-current=true] { background:none }
+
+/* Review detail: the whole word in phonetic symbols with its weak sounds marked, a button for the reference
+   reading, and pause marks that can be opened like a word. */
+.rv-detail .rv-say { margin-left:auto; padding:2px 10px; font-size:12.5px; font-weight:500 }
+.rv-ipa { font-size:15px; letter-spacing:.02em }
+.rv-ipa span { padding:0 .5px }
+.rv-ipa .off { color:#c2410c; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px }
+.rv-ipa.old { font-size:13px; letter-spacing:0; color:var(--muted) }
+@media(prefers-color-scheme:dark){ .rv-ipa .off { color:#f59e6b } }
+button.rv-pause,button.rv-skip { border:0; line-height:1.5; cursor:pointer; color:var(--ink) }
+button.rv-pause { padding:1px 7px }
+button.rv-skip { background:none; color:#c2410c }
+button.rv-pause:hover,button.rv-skip:hover { box-shadow:0 0 0 1.5px var(--accent) }
+.rv-detail .rv-ipa span { color:var(--ink) }
+.rv-detail .rv-ipa .off { color:#c2410c }
+@media(prefers-color-scheme:dark){ .rv-detail .rv-ipa .off { color:#f59e6b } }
+
+/* Pause marks read as findings: both are small tags in the warning colour, one for a pause that was not called for,
+   one for a sentence end that was run through. */
+.rv-skip,button.rv-skip { font-size:11px; padding:1px 7px; border-radius:99px; background:none; color:#c2410c; box-shadow:inset 0 0 0 1px currentColor }
+button.rv-skip:hover { box-shadow:inset 0 0 0 1px currentColor,0 0 0 1.5px var(--accent) }
+.rv-pause,button.rv-pause { color:#9a3412; background:rgba(234,120,40,.22) }
+@media(prefers-color-scheme:dark){ .rv-skip,button.rv-skip { color:#f59e6b } .rv-pause,button.rv-pause { color:#fdba8c; background:rgba(234,120,40,.26) } }
+.rv-legend small { flex-basis:100%; color:var(--muted); font-size:12px }
+
+/* Word drill inside a word's explanation: record the word again, see each attempt's score and sounds, play any of them. */
+.rv-drill { flex-basis:100%; margin-top:8px; padding-top:10px; border-top:1px solid var(--line) }
+.rv-drill:empty { display:none }
+.rv-drill-head { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px }
+.rv-drill-head span { font-size:12.5px }
+.rv-rec { padding:4px 13px; font-size:13px; font-weight:500; border-color:transparent; background:var(--accent); color:var(--card) }
+.rv-rec::before { content:''; display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:currentColor }
+.rv-rec:hover:not(:disabled) { background:var(--ink) }
+.rv-rec.running { background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink) }
+.rv-rec.running::before { border-radius:2px; background:var(--record-indicator) }
+.rv-tries { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:1px; max-height:200px; overflow:auto; overscroll-behavior:contain }
+.rv-tries li { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; padding:5px 0 }
+.rv-tries li + li { border-top:1px solid var(--line) }
+.rv-tries .rv-play { padding:1px 8px; font-size:10.5px; line-height:1.7 }
+.rv-tries .rv-try-n { min-width:5.6em; font-size:12.5px }
+.rv-detail .rv-tries strong { min-width:3.3em; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums }
+.rv-tries strong.good { color:var(--done) } .rv-tries strong.mid { color:#b45309 } .rv-tries strong.low { color:#c2410c }
+@media(prefers-color-scheme:dark){ .rv-tries strong.mid { color:#f0b35c } .rv-tries strong.low { color:#f59e6b } }
+.rv-tries em { font-style:normal; font-size:11.5px; padding:0 8px; border-radius:99px; background:var(--done); color:var(--bg) }
+.rv-detail .rv-tries small { flex-basis:auto; font-size:12.5px }
+.rv-tries .rv-del { margin-left:auto; border:0; background:none; padding:0 6px; color:var(--muted); font-size:15px; line-height:1 }
+.rv-tries .rv-del:hover:not(:disabled) { background:none; color:var(--record-indicator) }
+.rv-tries { max-height:140px }
+
+/* ── Review, one system (2.25.1) ─────────────────────────────────────────────────────────────────────────────
+   The review follows the same scale as the rest of the app: 12 for labels and metadata, 13.5 for Chinese notes,
+   15 for phonetic symbols and for the title of an explanation, 17 for the English text; weights 400 / 500 / 600.
+   An explanation is a title line plus labelled rows; the label column is the one used under the script
+   (答题提示 / 依据). Small buttons in it share one size, and the rows of a word drill share one set of columns. */
+.rv-text { font-family:inherit; font-size:17px; line-height:2; letter-spacing:0 }
+.rv-facts { font-size:13px }
+.rv-lead { font-size:13.5px }
+.rv-detail { display:block; padding:14px 16px 14px; font-size:13.5px; line-height:1.7 }
+.rv-detail > p { flex-basis:auto; margin:4px 0 0; font-size:13.5px; line-height:1.7 }
+.rv-detail > .rv-hint { margin:0; color:var(--muted) }
+.rv-head { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; min-height:26px }
+.rv-detail .rv-head strong { font-size:15px; font-weight:600; letter-spacing:0 }
+.rv-detail .rv-head span { font-size:13px; color:var(--muted) }
+.rv-rows { display:grid; grid-template-columns:4.8em minmax(0,1fr); gap:8px 14px; margin:10px 0 0 }
+.rv-rows dt { padding-top:2.5px; font-size:12px; font-weight:500; letter-spacing:.02em; color:var(--muted); white-space:nowrap }
+.rv-rows dd { margin:0; min-width:0; font-size:13.5px; line-height:1.7 }
+.rv-detail .rv-ipa { font-size:15px; letter-spacing:.02em; line-height:1.5 }
+.rv-rows dd > .rv-ipa { display:inline-block }
+.rv-detail .rv-say,.rv-tries .rv-play { height:24px; padding:0 9px; font-size:12px; font-weight:500; line-height:1; border-radius:6px }
+.rv-detail .rv-say { margin-left:auto }
+.rv-drill { margin:0; padding:0; border:0 }
+.rv-drill-head { gap:8px 12px }
+.rv-drill-head span { font-size:12px; color:var(--muted) }
+.rv-rec { height:26px; padding:0 12px; font-size:13px; font-weight:500; line-height:1 }
+.rv-tries { margin:8px 0 0; gap:0; max-height:132px }
+.rv-tries:empty { display:none }
+.rv-tries li { display:grid; grid-template-columns:30px 4.2em 2.2em auto minmax(0,1fr) auto 20px; align-items:center; gap:0 12px; padding:5px 0 }
+.rv-tries li + li { border-top:1px solid var(--line) }
+.rv-tries .rv-play { width:30px; padding:0; font-size:9.5px }
+.rv-tries .rv-try-n { min-width:0; font-size:12px; color:var(--muted) }
+.rv-detail .rv-tries strong { min-width:0; font-size:14px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums }
+.rv-detail .rv-tries small { flex-basis:auto; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.rv-tries em { font-size:11.5px; font-weight:500; line-height:1.6 }
+.rv-tries .rv-del { margin:0; font-size:14px }
+/* The practice page of a review and the tags inside the text use the same sizes. */
+.rv-group h3 { font-size:14px; font-weight:600 }
+.rv-group p { font-size:12px }
+.rv-chip { font-size:13.5px; padding:3px 11px }
+#sp-report .jump { font-size:12px }
+.rv-pause,.rv-skip,button.rv-pause,button.rv-skip { font-size:11.5px; font-weight:500 }
+.rv-legend { font-size:12px; gap:6px 18px }
+#sp-report > small { font-size:12px; line-height:1.6 }
+.rv-tries { max-height:147px }
+/* The list of attempts scrolls inside the explanation; its rows stop short of the scrollbar so the delete mark stays clear of it. */
+.rv-tries { padding-right:18px; scrollbar-gutter:stable }
+
+/* ── Severity and passing (2.26) ─────────────────────────────────────────────────────────────────────────────
+   A flagged word is shaded by its score, four steps from a pale yellow (close) to a strong red (far off).
+   A word practised to the pass mark — nine readings in a row at 90 or more — returns to plain text and keeps a
+   green underline: it reads as normal, but stays findable as a word that needed work. */
+.rv-w[data-sev="1"],.rv-chip[data-sev="1"] { background:rgba(236,196,70,.22) }
+.rv-w[data-sev="2"],.rv-chip[data-sev="2"] { background:rgba(238,150,40,.30) }
+.rv-w[data-sev="3"],.rv-chip[data-sev="3"] { background:rgba(232,100,45,.36) }
+.rv-w[data-sev="4"],.rv-chip[data-sev="4"] { background:rgba(214,50,45,.42) }
+.rv-w.passed,.rv-chip.passed { background:none; box-shadow:inset 0 -2px 0 var(--done) }
+.rv-w.passed:hover,.rv-w.passed[aria-current] { box-shadow:inset 0 -2px 0 var(--done),0 0 0 1.5px var(--accent) }
+.rv-chip.passed { border-color:var(--done) }
+.rv-legend i.rv-w[data-sev] { width:14px; height:13px; border-radius:3px; margin-right:-3px }
+.rv-legend i.rv-w[data-sev="4"] { margin-right:0 }
+.rv-legend i.rv-w.passed { width:auto; height:auto; padding:0 2px; font-style:normal; font-size:11px; color:var(--ink) }
+.rv-pass { font-style:normal; font-size:11.5px; font-weight:500; line-height:1.6; padding:0 8px; border-radius:99px; background:var(--done); color:var(--bg) }
+.rv-progress { margin-top:2px }
+.rv-run { display:inline-flex; gap:4px; align-items:center }
+.rv-run i { width:8px; height:8px; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--line) }
+.rv-run i.on { border-color:var(--done); background:var(--done) }
+
+/* Every sound of a reading is marked by its own score, so two readings of one word show where they differ:
+   a light underline under 80, a stronger one under 65, and the full colour under 50. */
+.rv-detail .rv-ipa .soft { text-decoration:underline; text-decoration-color:rgba(234,150,40,.75); text-decoration-thickness:1.5px; text-underline-offset:4px }
+.rv-detail .rv-ipa .low { color:#b45309; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px }
+@media(prefers-color-scheme:dark){ .rv-detail .rv-ipa .low { color:#f0b35c } }
+.rv-detail .rv-tries small { font-variant-numeric:tabular-nums }
+.rv-tries .rv-play:not(:empty) { width:auto; padding:0 9px; font-size:12px }
+.rv-tries li > .rv-play:first-child { width:30px; padding:0; font-size:9.5px }
+
+/* A word with more than one reading lists them side by side, each with when it is used. */
+.rv-ways { display:flex; flex-wrap:wrap; gap:2px 22px }
+.rv-detail .rv-ways span { color:var(--ink); font-size:13.5px }
+.rv-ways b { font-size:15px; font-weight:400; letter-spacing:.02em; margin-right:4px }
+.rv-detail .rv-rows dd > small { display:block; flex-basis:auto; margin-top:2px; font-size:12px; line-height:1.6; color:var(--muted) }
+
+/* A word whose reading depends on its meaning carries that reading beside it in the script, small and quiet,
+   with a dotted underline on the word; the explanation in a review marks which of the readings the sentence takes. */
+.reading { text-decoration:underline dotted; text-decoration-color:var(--muted); text-decoration-thickness:1px; text-underline-offset:4px; cursor:help }
+.reading small { display:inline; margin:0 0 0 5px; font-size:12px; font-weight:400; letter-spacing:.02em; color:var(--muted); text-decoration:none }
+#sp-guide .reading small { display:inline; margin-top:0; font-size:12px; line-height:inherit }
+.rv-ways .here b { font-weight:600 }
+.rv-ways em { font-style:normal; margin-left:8px; padding:0 7px; border-radius:99px; font-size:11.5px; font-weight:500; line-height:1.6; background:var(--tint); color:var(--ink) }
+.rv-tries li.other small { color:#c2410c }
+@media(prefers-color-scheme:dark){ .rv-tries li.other small { color:#f59e6b } }
+.reading small,#sp-guide .reading small { display:inline-block }
+
+/* ── Closing an explanation, and listening next to saying (2.28) ─────────────────────────────────────────────
+   An explanation is put away by picking the same word again, by Esc, or by the quiet 收起 at the end of its title line.
+   The reference reading sits right before 再念一遍, because the two are used in turns: listen, say, listen, say. */
+.rv-detail .rv-close { margin-left:auto; height:24px; padding:0 8px; border:0; background:none; color:var(--muted); font-size:12px; font-weight:500; line-height:1; border-radius:6px }
+.rv-detail .rv-close:hover { background:var(--tint); color:var(--ink) }
+.rv-drill-head .rv-say,.rv-detail .rv-drill-head .rv-say { margin-left:0; height:26px; padding:0 12px; font-size:13px }
+.rv-drill-head .rv-say::before { content:'▶'; margin-right:6px; font-size:8.5px; vertical-align:1px }
+.rv-drill-head .rv-run { margin-left:4px }
+
+/* ── Light mode, clearer parts (2.28) ────────────────────────────────────────────────────────────────────────
+   In light mode the page, its panels and its hairlines sat within two or three percent of each other, so parts ran
+   together. Panels and the selected state are now a clear step darker than the page, hairlines are as visible as
+   they are in dark mode, secondary text is darker, and the marks drawn on top of text (problem words, pause tags,
+   empty progress rings) are stronger. Dark mode keeps its values. */
+:root { --fill:#ebebee; --tint:#dfdfe3; --line:#cbcbd0; --muted:#5a5a60; --ring:#b4b4ba }
+@media(prefers-color-scheme:dark){ :root { --fill:#282828; --tint:#383838; --line:#343437; --muted:#9b9ba2; --ring:#4a4a4e } }
+.rv-run i,.pip { border-color:var(--ring) }
+.rv-run i.on,.pip[data-state=recorded],.pip[data-state=reviewed] { border-color:var(--done) }
+.rv-w[data-sev="1"],.rv-chip[data-sev="1"] { background:rgba(240,196,50,.40) }
+.rv-w[data-sev="2"],.rv-chip[data-sev="2"] { background:rgba(240,150,40,.46) }
+.rv-w[data-sev="3"],.rv-chip[data-sev="3"] { background:rgba(232,100,45,.48) }
+.rv-w[data-sev="4"],.rv-chip[data-sev="4"] { background:rgba(214,50,45,.50) }
+.rv-w.passed,.rv-chip.passed { background:none }
+#sp-guide .delivery-mark { opacity:.62 }
+@media(prefers-color-scheme:dark){
+  .rv-w[data-sev="1"],.rv-chip[data-sev="1"] { background:rgba(236,196,70,.22) }
+  .rv-w[data-sev="2"],.rv-chip[data-sev="2"] { background:rgba(238,150,40,.30) }
+  .rv-w[data-sev="3"],.rv-chip[data-sev="3"] { background:rgba(232,100,45,.36) }
+  .rv-w[data-sev="4"],.rv-chip[data-sev="4"] { background:rgba(214,50,45,.42) }
+  .rv-w.passed,.rv-chip.passed { background:none }
+  #sp-guide .delivery-mark { opacity:.45 }
+}
+/* A picked word stays clear of the recording bar when the explanation above pushes the text down. */
+.rv-text .rv-w { scroll-margin:20px 0 120px }
+/* A take that already has its analysis: the button steps back, since running it again changes nothing. */
+#sp-analyze.again { font-weight:400; color:var(--muted); background:none }
+#sp-analyze.again:hover:not(:disabled) { color:var(--ink); background:var(--fill) }
+
+/* Intonation and pauses, each with the sentence it is about (2.29) */
+.rv-lines { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:12px 16px; margin:10px 0 0 }
+.rv-lines dt { padding-top:4px; font-size:12px; font-weight:500; letter-spacing:.02em; color:var(--muted); white-space:nowrap }
+.rv-lines dd { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:0 10px; align-items:start; margin:0; min-width:0; font-size:15px; line-height:1.8; color:var(--ink) }
+#sp-report .rv-lines .jump { margin:1px 0 0 }
+.rv-quote .rv-w { padding:0; background:none; cursor:auto }
+.rv-quote .rv-w.flat { border-bottom:2px dotted var(--muted); border-radius:0 }
+.rv-quote .rv-pause { margin:0 2px 0 5px }
+.rv-lines > span { grid-column:1/-1; font-size:13px; color:var(--muted) }
+@media(max-width:900px){ .rv-lines { grid-template-columns:minmax(0,1fr); gap:4px 0 } .rv-lines dt { padding-top:0 } .rv-lines dd { margin-bottom:12px } }
+
+/* Dictation review: hear a marked place, type it, then compare (2.30) */
+.preview.unseen { color:var(--muted); font-size:13px }
+#mark-detail .heard-input { display:block; width:100%; margin:4px 0 14px; padding:11px 14px; border:1px solid var(--ring,var(--line)); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; font-family:var(--reading); font-size:19px; line-height:1.4 }
+#mark-detail .heard-input::placeholder { font-family:var(--sans,system-ui); font-size:14px; color:var(--muted) }
+#mark-detail .heard-input:focus { outline:2px solid var(--accent); outline-offset:1px }
+.drill-actions { display:flex; align-items:center; gap:10px; margin:0 0 16px }
+.drill-actions .primary-action { padding:7px 16px; font-size:13.5px; font-weight:600; border-radius:8px }
+.drill-actions .primary-action:disabled { opacity:.4 }
+.drill-actions .skip-reveal,.drill-actions .retry { padding:7px 10px; border:0; background:none; color:var(--muted); font-size:13px }
+.drill-actions .skip-reveal:hover,.drill-actions .retry:hover { color:var(--ink) }
+.drill-actions .remove { margin-left:auto }
+#mark-detail .token.unheard,.heard-said .unheard { box-shadow:inset 0 -2px 0 #dc5b3c }
+#mark-detail .token.unplayed { color:var(--muted) }
+.heard-rows { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:9px 16px; margin:4px 0 12px; padding-top:16px; border-top:1px solid var(--line) }
+.heard-rows dt { padding-top:2px; font-size:12px; font-weight:500; letter-spacing:.02em; color:var(--muted); white-space:nowrap }
+.heard-rows dd { margin:0; min-width:0; font-size:13.5px; line-height:1.7; color:var(--ink) }
+.heard-rows .heard-said { font-family:var(--reading); font-size:17px; line-height:1.5 }
+.heard-rows .reason-pick { display:inline-flex; flex-wrap:wrap; margin:0 }
+.heard-rows .reason-pick button { flex:none; padding:5px 11px; white-space:nowrap }
+#mark-detail .sentence-playback { margin-bottom:16px }
+#mark-detail .heard-rows + .details { margin:0 0 14px }
+.recent-row .preview.unseen { font-size:14px; color:var(--muted) }
+
+/* Dictation review, tidied: one button height, labels on the text baseline, even gaps (2.30.1) */
+#mark-detail .entry-head { justify-content:space-between; align-items:center; margin:0 0 18px }
+#mark-detail .entry-when { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.01em }
+#mark-detail .excerpt { margin:0 0 18px }
+#mark-detail .sentence-playback { gap:8px; margin:0 0 20px }
+#mark-detail .sentence-playback .meta { margin-left:6px }
+#mark-detail .replay-sentence,.drill-actions button { height:32px; padding:0 13px; font-size:13px; font-weight:500; line-height:1; border-radius:8px }
+#mark-detail .heard-input { height:46px; margin:0 0 12px; padding:0 14px; font-size:17px; line-height:1 }
+#mark-detail .heard-input::placeholder { font-size:13.5px }
+.drill-actions { gap:6px; margin:0 }
+.drill-actions .primary-action { padding:0 16px; font-weight:600 }
+.drill-actions .skip-reveal,.drill-actions .retry { padding:0 10px; font-weight:400 }
+.drill-actions .remove { height:32px; padding:0 4px; font-size:12px }
+#mark-detail .drill-hint { margin:16px 0 0; font-size:12.5px; line-height:1.7; color:var(--muted) }
+.heard-rows { align-items:baseline; gap:13px 20px; margin:0 0 22px; padding-top:20px }
+.heard-rows dt { padding:0; font-size:12px; font-weight:500; line-height:1.65 }
+.heard-rows dd { font-size:13.5px; line-height:1.65 }
+.heard-rows .heard-said { font-size:17px; line-height:1.45 }
+.heard-score strong { font-weight:600; font-variant-numeric:tabular-nums }
+.heard-off { display:inline-flex; flex-wrap:wrap; gap:0 18px; margin-left:18px }
+.heard-off i { margin-right:7px; font-style:normal; font-size:12px; color:var(--muted) }
+.heard-rows small { display:block; margin-top:3px; font-size:12px; line-height:1.6; color:var(--muted) }
+.heard-rows dd > small:first-child { margin-top:0; font-size:13px }
+.heard-rows .reason-pick { padding:3px; gap:2px; border-radius:9px; vertical-align:baseline }
+.heard-rows .reason-pick button { padding:4px 12px; font-size:13px; line-height:1.5; border-radius:7px }
+.heard-rows .reason-pick button[aria-pressed=true] { font-weight:600 }
+.preview.unseen,.recent-row .preview.unseen { font-size:13px }
+.drill-actions .remove { font-weight:400; color:var(--muted) }
+.drill-actions .remove:hover { color:var(--ink); background:none }
+
+/* Marks in one sentence reviewed as one place (2.31) */
+#mark-detail textarea.heard-input { height:auto; min-height:46px; padding:10px 14px; line-height:1.45; resize:none; overflow:hidden }
+#mark-detail .token.fixed { cursor:text }
+#mark-detail .token.fixed:hover { text-decoration:none }
+
+/* Where a place was lost, worked out from the comparison (2.32): one line per finding, small label, the words, a note */
+.heard-rows .found { display:grid; gap:6px }
+.heard-rows .found p { display:grid; grid-template-columns:5.6em minmax(0,1fr); align-items:baseline; margin:0; font-size:13.5px; line-height:1.65 }
+.heard-rows .found i { font-style:normal; font-size:12px; font-weight:500; color:var(--muted) }
+.heard-rows .found-words { margin-right:14px; font-family:var(--reading); font-size:15px; color:var(--ink) }
+.heard-rows .found-words .lead { color:var(--muted) }
+.heard-rows .found-words em { font-family:var(--sans); font-style:normal; font-size:12px; color:var(--muted) }
+.heard-rows .found-words em span { font-family:var(--reading); font-size:15px; color:var(--ink) }
+.heard-rows .found-note { color:var(--muted) }
+
+/* Dictation result on every word (2.33): right in green, heard as something else in red with a line, not typed in red with a dotted line; the key under it is written in the same marks */
+:root { --heard:#1f7a49; --missed:#c2410c }
+@media(prefers-color-scheme:dark){ :root { --heard:#6fcf9b; --missed:#f59e6b } }
+#mark-detail .token.heard,.heard-said .heard,.heard-key .heard { color:var(--heard) }
+#mark-detail .token.unheard,#mark-detail .token.unheard:hover,.heard-said .unheard,.heard-key .unheard { color:var(--missed); box-shadow:none; text-decoration:underline solid 2px; text-underline-offset:.17em }
+#mark-detail .token.unheard.miss,#mark-detail .token.unheard.miss:hover,.heard-key .miss { text-decoration-style:dotted }
+.heard-key { display:flex; flex-wrap:wrap; gap:2px 16px; margin-top:4px; font-size:12px; line-height:1.9 }
+.heard-key .unheard { text-decoration-thickness:1.5px }
+.heard-key .pressed { padding:0 4px; border-radius:3px; background:var(--hilite); color:var(--ink) }
+.heard-key .unplayed,.heard-said .unplayed { color:var(--muted) }
+
+/* Daily progress on the home page (2.34, redrawn 2.35 after the app's mark): a dusk-tinted panel with the streak, today's figures, and a willow twig that carries a leaf for each day studied in the last 14 */
+:root { --dusk:#b56f27; --dusk-a:#fdf5e4; --dusk-b:#fbece3; --dusk-c:#f8e6e2; --dusk-line:#b8855a33 }
+@media(prefers-color-scheme:dark){ :root { --dusk:#e8b072; --dusk-a:#2a231a; --dusk-b:#261e1b; --dusk-c:#241b1d; --dusk-line:#ffcf9a1f } }
+.home-days { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px clamp(20px,3vw,40px); margin:0 0 26px; padding:18px clamp(18px,2.4vw,28px) 16px; border:1px solid var(--dusk-line); border-radius:14px; background:linear-gradient(112deg,var(--dusk-a),var(--dusk-b) 55%,var(--dusk-c)) }
+.days-today { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px clamp(18px,2.6vw,34px) }
+.days-tile { display:grid; gap:1px }
+.days-tile:first-child { padding-right:clamp(18px,2.6vw,34px); border-right:1px solid var(--dusk-line) }
+.days-tile:first-child .days-label::before { content:''; display:inline-block; width:13px; height:8px; margin-right:6px; background:var(--dusk); -webkit-mask:var(--leaf) center/contain no-repeat; mask:var(--leaf) center/contain no-repeat }
+:root { --leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M1 13C7 3 17 1 25 3C21 11 11 15 1 13Z'/%3E%3C/svg%3E") }
+.days-label,.home-days small { font-size:12px; line-height:1.5; color:var(--muted) }
+.home-days small { display:block; min-height:1.5em }
+.days-tile strong { font-size:26px; font-weight:600; line-height:1.25; font-variant-numeric:tabular-nums; color:var(--ink) }
+.days-tile strong span { margin-left:4px; font-size:13px; font-weight:400; color:var(--muted) }
+.home-days + .home-grid { border-top:0; padding-top:2px }
+
+/* The willow on the home page (2.37): the band becomes today's figures on the left and the tree on the right; leaves in four grades */
+:root { --w-bark:#2b2420; --w-far:#a8948a; --w-young:#6f625a; --w-vein:#fbece3b0;
+  --w-gold-a:#fbe9a9; --w-gold-b:#e6b045; --w-gold-c:#bd7d1b; --w-gold-edge:#9a6914; --w-gold-vein:#fff6d8; --w-gold-hi:#fffbe6 }
+@media(prefers-color-scheme:dark){ :root { --w-bark:#eadbc8; --w-far:#7d6f64; --w-young:#b3a595; --w-vein:#261e1b99;
+  --w-gold-a:#ffeaa6; --w-gold-b:#f2b84a; --w-gold-c:#c98a24; --w-gold-edge:#7a5310; --w-gold-vein:#fff8de; --w-gold-hi:#fff } }
+.home-days { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; gap:18px clamp(20px,3vw,44px); padding:20px clamp(18px,2.4vw,28px) 14px }
+.days-today { display:grid; grid-template-columns:repeat(3,max-content); gap:18px clamp(22px,3.2vw,48px); align-content:center }
+.days-tile:first-child { padding-right:0; border-right:0 }
+.days-chart { display:grid; gap:6px; min-width:0 }
+.willow { display:block; width:100%; height:228px; overflow:visible }
+.days-foot { display:flex; align-items:baseline; justify-content:space-between; gap:12px }
+.days-foot small { min-height:1.5em; text-align:left }
+.days-foot .text-action { flex:none; padding:0; font-size:12px; color:var(--muted) }
+.days-foot .text-action:hover { color:var(--ink) }
+.w-bark { fill:var(--w-bark) }
+.w-back .w-bark { fill:var(--w-far) }
+.w-ground { fill:var(--w-bark) }
+.w-body { fill:var(--w-bark) }
+.w-t1 .w-body { fill:var(--w-young) }
+.w-back .w-body { fill:var(--w-far) }
+.w-t4 .w-body,.w-back .w-t4 .w-body { fill:url(#willow-gold); stroke:var(--w-gold-edge); stroke-width:.3 }
+.w-back .w-t4 { opacity:.8 }
+.w-sheen { fill:url(#willow-sheen); pointer-events:none }
+.w-halo { fill:url(#willow-halo); pointer-events:none }
+.w-vein { fill:none; stroke:var(--w-vein); stroke-width:.42; stroke-linecap:round; pointer-events:none }
+.w-t4 .w-vein { stroke:var(--w-gold-vein); stroke-width:.36 }
+.w-back .w-t3 .w-vein { opacity:.5 }
+@media(max-width:900px){ .home-days { grid-template-columns:minmax(0,1fr) } }
+
+/* The home page as one piece (2.38): no page title and no card; the dusk is a wash across the top of the page that fades out, the willow stands on it beside two figures and two quiet lines, and the two things to continue follow without a rule */
+html:has(#home:not([hidden])) { overflow-x:clip }
+#home { position:relative; isolation:isolate; padding-top:clamp(18px,3.4vh,34px) }
+#home::before { content:''; position:absolute; z-index:-1; top:0; left:50%; width:100vw; height:430px; transform:translateX(-50%); pointer-events:none;
+  background:linear-gradient(112deg,var(--dusk-a),var(--dusk-b) 55%,var(--dusk-c)); -webkit-mask-image:linear-gradient(#000 38%,transparent); mask-image:linear-gradient(#000 38%,transparent) }
+.home-hero { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:0 clamp(20px,3vw,44px); margin:0 0 4px }
+.hero-text { display:grid; gap:16px; align-content:center; padding-bottom:22px }
+.hero-date,.hero-detail,.hero-leaf { margin:0 }
+.hero-date { font-size:12px; line-height:1.5; letter-spacing:.02em; color:var(--muted) }
+.home-hero .days-today { display:flex; flex-wrap:wrap; gap:14px clamp(30px,4.4vw,60px) }
+.home-hero .days-tile:first-child .days-label::before { content:none }
+.home-hero .days-tile strong { font-size:32px; line-height:1.2 }
+.home-hero .days-tile strong span { font-size:14px }
+.home-hero small { display:block; min-height:1.5em; font-size:12px; line-height:1.5; color:var(--muted) }
+.hero-detail { font-size:13px; line-height:1.7; color:var(--muted) }
+.hero-leaf { display:flex; align-items:baseline; gap:8px; font-size:13.5px; line-height:1.7; color:var(--ink) }
+.hero-leaf::before { content:''; flex:none; width:14px; height:9px; background:var(--dusk); -webkit-mask:var(--leaf) center/contain no-repeat; mask:var(--leaf) center/contain no-repeat }
+.home-hero .willow { height:238px }
+.home-hero .days-foot { justify-content:flex-end; gap:16px }
+.home-hero .days-foot small { text-align:right }
+.home-hero + .home-grid { border-top:0; padding-top:10px }
+@media(max-width:900px){ .home-hero { grid-template-columns:minmax(0,1fr) } }
+
+/* The two things to continue, quieter and matched (2.38): smaller cover and title, a thin progress line, both action rows on one line */
+.home-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); padding-bottom:26px }
+.home-lesson,.home-question { display:flex; flex-direction:column; align-items:stretch }
+.home-episode { gap:18px; align-items:center }
+.home-episode img { width:84px }
+#home-title { margin-top:4px; font-size:26px; line-height:1.22 }
+.home-progress { margin:18px 0 16px }
+.home-progress progress { height:3px; margin:7px 0 0 }
+.home-lesson .home-actions,.home-question .home-actions { margin-top:auto }
+.home-question h2 { margin:4px 0 6px }
+#home-prompt { font-size:17px; line-height:1.5; margin-bottom:6px }
+.home-question small { margin-bottom:16px }
+#home-speak { margin-top:0 }
+.recent-study { margin-top:26px }
+
+/* Vocabulary built from dictation (2.39): what was typed in place of the entry, right under its name */
+.lex-heard { margin:2px 0 8px; font-size:13px; line-height:1.7; color:var(--muted) }
+.lex-heard b { font-family:var(--reading); font-size:17px; font-weight:400; color:var(--ink) }
+
+/* The list of places as one even, scrolling column (2.40): no pages, exactly as tall as the place open beside it, every row the same height with its preview kept to two lines, so nothing is left empty under it */
+.mark-library { display:flex; flex-direction:column; min-height:460px; padding:14px 0 0 }
+.queue-heading { margin:0 18px 10px 0; gap:14px }
+#list-progress { margin-left:auto; font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+#review-window { display:block; position:relative; flex:1; min-height:0; border-top:1px solid var(--line) }
+#marks { position:absolute; inset:0; align-self:stretch; height:auto; overflow-y:auto; overscroll-behavior:contain }
+#marks .mark-row { box-sizing:border-box; height:64px; min-height:0; align-items:center; gap:12px; padding:0 16px 0 12px; border-radius:0 }
+#marks .item:last-child .mark-row { border-bottom-color:transparent }
+.mark-row .row-time { width:38px; font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+#review-window .preview { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size:14px; line-height:1.5 }
+#review-window .preview.unseen { font-size:13px }
+.mark-row .confirmed { flex:none; min-width:34px; text-align:right; font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+.mark-row .confirmed.full { color:var(--heard) }
+#marks .mark-row[aria-current=true] { background:var(--fill); box-shadow:inset 2px 0 var(--ink) }
+#no-matches { margin:0; padding:18px 12px; font-size:13px; color:var(--muted) }
+@media(max-width:760px){ .mark-library { min-height:0 } #review-window { border-top:0 } #marks { position:static; overflow:visible } }
+
+/* While the coach's verdict on a place is on its way, or could not be had (2.42): one quiet line in the same row */
+.heard-rows .found p.found-wait { display:flex; align-items:baseline; gap:12px; grid-template-columns:none }
+.found-wait .text-action { padding:0; font-size:12px; color:var(--muted) }
+.found-wait .text-action:hover { color:var(--ink) }
+
+/* The review as two panes that scroll on their own (2.43): the pair is one window tall, the list on the left and the place on the right each scroll inside it, and the page still scrolls around them; the row with "next place" stays at the foot of the right pane */
+@media(min-width:761px){
+  #library { grid-template-rows:minmax(0,1fr); height:max(420px,calc(100vh - 108px)) }
+  .mark-library { min-height:0 }
+  #mark-detail,html.native-chrome #mark-detail { min-height:0; overflow-y:auto; scroll-margin-top:100px }
+  #marks { overscroll-behavior:auto }
+}
+
+/* Review and vocabulary as fixed workspaces (2.44): the window does not scroll in these two tabs. The slim player sits on top, the tabs under it, and the panes fill the rest, each scrolling inside itself, so there are two scroll areas at most and each belongs to what it holds. The "pick a passage" tab keeps the full player and scrolls as a page. Video keeps the old layout, since its picture lives in the player. */
+@media(min-width:761px){
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) { display:flex; flex-direction:column; height:calc(100vh - 56px); padding-block:46px 0; overflow:clip }
+  html.native-chrome:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) { height:100vh }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) :is(.crumb,.player,#blind-summary) { display:none }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #study-content { flex:1; min-height:0; display:flex; flex-direction:column }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) .study-tabs { flex:none; margin:6px 0 0 }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel:not([hidden]),html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #lexicon:not([hidden]) { flex:1; min-height:0; display:flex; flex-direction:column }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #library { flex:1; min-height:0; height:auto }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview { flex:none; padding:10px 0 12px }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #summary { max-height:26vh; overflow-y:auto }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #lexicon > * { flex:none }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #lex-desk { flex:1; min-height:0; grid-template-rows:minmax(0,1fr) }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #lex-list { max-height:none }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #lex-detail { min-height:0; overflow-y:auto }
+}
+/* The filter keeps its width; the count beside it gives way (2.44) */
+.queue-heading .segments { flex:0 0 228px; max-width:none }
+.queue-heading .segments button { white-space:nowrap }
+#list-progress { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+
+/* The slim player as a floating glass capsule (2.45): it rests at the foot of the window, centred, over whatever is under it, the way the player floats in Apple's own apps. The workspaces leave room for it at the bottom and start with the tabs at the top. */
+#mini-player,html.native-chrome #mini-player { top:auto; bottom:14px; left:0; right:0; z-index:6; display:flex; justify-content:center; background:none; border:0; box-shadow:none; pointer-events:none }
+#mini-player[hidden] { display:none }
+.mini-inner { pointer-events:auto; width:min(760px,calc(100% - 48px)); margin:0; height:52px; padding:0 9px 0 11px; gap:12px; border-radius:26px;
+  border:1px solid color-mix(in srgb,var(--ink) 11%,transparent); background:color-mix(in srgb,var(--card) 58%,transparent);
+  -webkit-backdrop-filter:blur(26px) saturate(180%); backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 14px 34px -14px #00000070,0 2px 6px -2px #0000002e,inset 0 1px 0 #ffffff1f }
+#mini-play { width:34px; height:34px; border-radius:50%; border:0; background:color-mix(in srgb,var(--ink) 9%,transparent); font-size:12px }
+#mini-play:hover { background:color-mix(in srgb,var(--ink) 16%,transparent) }
+#mini-resume,#mini-mark { height:34px; border-radius:17px }
+#mini-resume { padding:0 13px; border:0; background:color-mix(in srgb,var(--ink) 9%,transparent) }
+#mini-mark { padding:0 14px; font-weight:500 }
+@media(min-width:761px){
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) { padding-block:4px 0 }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) .study-tabs { margin:0 }
+}
+
+/* The player floats over the content, it does not take a row of its own (2.46): the panes run to the foot of the window and scroll under the glass, with enough padding at their ends to bring the last line clear of it. The summary of difficulties moves out of the way, to the right end of the tab row, and opens as a panel. */
+@media(min-width:761px){
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) :is(#marks,#mark-detail,#lex-list,#lex-detail) { padding-bottom:92px }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel { position:relative }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview { position:absolute; z-index:5; top:-41px; right:0; margin:0; padding:0; border:0 }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview summary { height:36px; margin-left:auto; width:fit-content; font-size:13px; color:var(--muted) }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview[open] summary,html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview summary:hover { color:var(--ink) }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #summary { position:absolute; top:40px; right:0; width:min(560px,78vw); max-height:58vh; overflow-y:auto; margin:0; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 18px 40px -18px #000000a0; font-size:13px; line-height:1.7 }
+}
+#listening { padding-bottom:104px }
+.mini-inner { width:min(680px,calc(100% - 48px)) }
+
+
+/* No scroll bars anywhere (2.46): things still scroll, the bars are just not drawn */
+* { scrollbar-width:none }
+::-webkit-scrollbar { display:none }
+
+/* Where the system draws the player and the listening tabs itself (2.47, macOS 26 and later): the page's own copies step aside. The summary's label is a button in the system bar there, so only its panel is left, at the top right of the review. */
+html.native-player #mini-player { display:none }
+html.native-tabs .study-tabs { display:none }
+@media(min-width:761px){
+  html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) { padding-top:0 }
+  html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #library { border-top:1px solid var(--line) }
+  html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview { top:10px }
+  html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview summary { display:none }
+  html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #summary { top:0 }
+}
+
+/* The summary of difficulties opens from the count beside the filter (2.49), so nothing comes and goes next to the tabs. In the workspace its own label is not shown and its panel drops from under that row. */
+#list-progress { flex:none; margin-left:auto; padding:4px 0 4px 8px; border:0; background:none; font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+#list-progress::after { content:'›'; display:inline-block; margin-left:6px; transform:translateY(-.5px); opacity:.7 }
+#list-progress:hover { color:var(--ink) }
+@media(min-width:761px){
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview,html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview { top:56px; left:0; right:auto }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #review-panel .overview summary { display:none }
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #summary,html.native-tabs html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #summary { top:0; left:0; right:auto; width:min(560px,78vw) }
+}
+
+/* The workspace fills the window's width (2.50). #listening is a column whose children were sized to their content, so a page of short sentences sat in a narrow block with the right side empty. */
+@media(min-width:761px){
+  html:not([data-media=video]) #listening:not([hidden]):is([data-view=review],[data-view=vocabulary]) #study-content { align-self:stretch }
+}
+/* The button that repeats the stretch being typed keeps one width whichever label it shows, so the line beside it does not move. */
+#mark-detail .listen-clip { min-width:98px; justify-content:center; text-align:center }
+
+/* What an entry's words mean in this sentence, right under its heading (2.51): the first thing to read, in the interface size and full ink. */
+.lex-gloss { margin:0 0 6px; font-size:15px; line-height:1.7; color:var(--ink) }
+
+/* Today's leaf on the willow (2.52): the dusk of the small leaf beside "今天是一片…", lifted above the other leaves with a soft dusk light behind it, and a thin dusk ring once the tree is big and its leaves small, so it can be told from the other days at a glance. Its size and veins still give its grade; a gold day stays gold and keeps only the light. */
+.w-today:not(.w-t4) .w-body { fill:var(--dusk) }
+.w-glow { fill:url(#willow-today); pointer-events:none }
+.w-ring { fill:none; stroke:var(--dusk); pointer-events:none }
+
+/* ── 泛听 (2.54) ─────────────────────────────────────────────────────────────────────────────────────────────
+   One fixed workspace, like the listening review: the segments in a rail on the left, scrolling on their own;
+   on the right the video with its controls (the page's one bordered console) and under it the open pass,
+   which scrolls on its own. The window itself does not scroll. */
+#extensive:not([hidden]) { display:grid; grid-template-columns:236px minmax(0,1fr); gap:30px; height:calc(100vh - 57px); padding-block:22px 0; box-sizing:border-box; overflow:clip }
+html.native-chrome #extensive:not([hidden]) { height:100vh; padding-top:16px }
+.wide-rail { display:flex; flex-direction:column; min-height:0 }
+.wide-head { flex:none; padding:0 2px 12px; border-bottom:1px solid var(--line) }
+.wide-head .byline { margin:0 }
+.wide-head h1 { margin:3px 0 4px; font:600 17px/1.35 var(--reading); letter-spacing:-.01em }
+.wide-head small { font-size:12px; color:var(--muted) }
+#wide-list { flex:1; min-height:0; overflow-y:auto; padding:2px 0 48px }
+.wide-sec { margin:16px 2px 4px; font-size:12px; font-weight:500; color:var(--muted) }
+.wide-row { display:flex; align-items:baseline; gap:9px; width:100%; height:34px; padding:0 10px 0 6px; border:0; border-radius:8px; background:none; color:var(--ink); text-align:left; font-size:14px }
+.wide-row:hover { background:var(--fill) }
+.wide-row[aria-current=true] { background:var(--tint) }
+.wide-row :is(.wide-n,time,.wide-len,.wide-st) { font-size:12px; font-variant-numeric:tabular-nums; line-height:34px }
+.wide-n { width:2.2ch; text-align:right; color:var(--muted) }
+.wide-row time { color:var(--ink) }
+.wide-len { color:var(--muted) }
+.wide-st { margin-left:auto; color:var(--muted); white-space:nowrap }
+.wide-st.done { color:var(--done) }
+.wide-st.going { color:var(--ink) }
+
+.wide-stage { display:flex; flex-direction:column; min-height:0; min-width:0 }
+.wide-deck { flex:none; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--card) }
+.wide-screen { display:flex; justify-content:center; background:#000 }
+#wide-video { display:block; width:auto; max-width:100%; height:min(42vh,calc((100vw - 340px) * .5625)); aspect-ratio:16/9; background:#000; cursor:pointer }
+.wide-track { height:3px; background:var(--fill) }
+#wide-bar { display:block; width:0; height:100%; background:var(--accent) }
+.wide-controls { display:flex; align-items:center; gap:10px; padding:10px 12px }
+#wide-play { width:34px; height:34px; padding:0; border-radius:50%; font-size:12px }
+#wide-clock { min-width:96px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums }
+#wide-back { height:32px }
+.wide-field { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted) }
+.wide-field select { height:32px; padding:0 26px 0 9px }
+#wide-mark { margin-left:auto; display:flex; align-items:center; gap:9px; height:34px; padding:0 16px; border:0; border-radius:17px; background:var(--accent); color:var(--card); font-weight:500 }
+#wide-mark[hidden] { display:none }
+#wide-mark kbd { border-color:currentColor; opacity:.65 }
+
+.wide-flow { flex:1; min-height:0; overflow-y:auto; padding:18px 2px 56px }
+.wide-flow-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap }
+.wide-flow-head h2 { margin:0; font-size:15px; font-weight:600 }
+.wide-steps { display:flex; gap:18px; margin:0; padding:0; list-style:none; font-size:12px; color:var(--muted) }
+.wide-steps li[aria-current=step] { color:var(--ink); font-weight:500 }
+.wide-steps li.past::after { content:' ✓'; color:var(--done) }
+.wide-guide { margin:6px 0 0; font-size:13px; line-height:1.7; color:var(--muted) }
+.wide-note { margin:14px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink) }
+.wide-pipline { display:flex; align-items:center; gap:14px; margin:18px 0 4px }
+.wide-pips { display:flex; flex-wrap:wrap; gap:7px }
+.wide-pips i { width:12px; height:12px; border-radius:50%; border:1.5px solid var(--ring,var(--line)); box-sizing:border-box }
+.wide-pips i.now { border-color:var(--ink) }
+.wide-pips i.on { border-color:var(--dusk); background:var(--dusk) }
+.wide-count { margin:0; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums }
+.wide-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px }
+.wide-actions button { height:32px; padding:0 14px; font-weight:400 }
+.wide-actions .wide-go { border:0; background:var(--accent); color:var(--card); font-weight:600 }
+.wide-result { margin:14px 0 0; font-size:15px; font-weight:500 }
+
+/* The text of a segment: one button per sentence, read in the reading face at the size for English to be read. */
+.wide-text { margin-top:14px; border-top:1px solid var(--line) }
+.wide-who { display:block; margin:12px 0 2px; font:500 12px var(--sans); color:var(--muted) }
+.wide-line { display:block; width:100%; margin:0; padding:5px 8px; border:0; border-radius:6px; background:none; color:var(--ink); text-align:left; font:17px/1.6 var(--reading); letter-spacing:-.005em }
+.wide-line:hover { background:var(--fill) }
+.wide-line[aria-current] { background:var(--tint) }
+.wide-line .pressed { padding:1px 3px; border-radius:3px; background:var(--hilite) }
+.wide-line .cleared { color:var(--heard) }
+.wide-line .still { color:var(--missed); text-decoration:underline solid 2px; text-underline-offset:.17em }
+.wide-key { display:flex; flex-wrap:wrap; gap:2px 16px; margin:8px 0 0; font-size:12px; line-height:1.9; color:var(--muted) }
+.wide-key .pressed { padding:0 4px; border-radius:3px; background:var(--hilite); color:var(--ink) }
+.wide-key .cleared { color:var(--heard) }
+.wide-key .still { color:var(--missed); text-decoration:underline solid 1.5px; text-underline-offset:.17em }
+@media(max-width:760px){
+  #extensive:not([hidden]) { display:block; height:auto; overflow:visible }
+  #wide-list { max-height:30vh }
+  #wide-video { width:100%; height:auto }
+}
+
+/* 泛听 (2.54): in the text steps (看文本, and the result after the second pass) the text is what is read,
+   so the video gives up height to it; the blind passes keep the larger picture. The sentence being
+   played is scrolled into view with a little room above and below. */
+#extensive:is([data-step=review],[data-step=done]) #wide-video { height:min(25vh,calc((100vw - 340px) * .5625)) }
+.wide-line { scroll-margin:28px 0 }
+
+/* 泛听素材 (2.55): the shelf cards carry a still from the video, so the picture keeps the video's 16:9 shape
+   instead of the square cover. In the browser the page has a "‹ 全部素材" crumb at the top of its rail;
+   in the App it is hidden like the other crumbs, and the toolbar's back button leads there. */
+#extensive-grid .shelf-art { width:136px; height:77px }
+.wide-head .crumb { margin:0 0 10px }
+
+/* 泛听释义 (2.56): under a sentence in the text steps, set in from the sentence's own left edge.
+   A marked sentence first gets its meaning (正文色), then each word that may be new: the English
+   words in 500, what they mean in the secondary colour. Chinese, 13.5px, line height 1.7. */
+.wide-gloss { margin:-3px 0 8px; padding:0 8px; font-size:13.5px; line-height:1.7; color:var(--muted) }
+.wide-gloss p { margin:0 }
+.wide-gloss .gloss-mean { color:var(--ink) }
+.wide-gloss .gloss-word span { margin-right:8px; font-weight:500; color:var(--ink) }
+.wide-gloss-state { margin:8px 0 0; font-size:13px; line-height:1.7; color:var(--muted) }
+.wide-gloss-state .text-action { font-size:13px }
+
+/* 泛听每段的结果 (2.57): a segment whose sentences were all understood shows it in green (--heard),
+   whether in one go (一遍听懂) or by the second pass (a → 0); one with sentences still not understood
+   carries them on the marked colour, the same chip as the marked sentences (--hilite). */
+.wide-st.clean { color:var(--heard) }
+.wide-st.left { padding:0 5px; border-radius:3px; background:var(--hilite); color:var(--ink); line-height:20px }
+.wide-result.clean { color:var(--heard) }
+
+/* 泛听句子圆点变绿 (2.58): while a pass plays, each sentence that went by without a press fills green
+   (--heard), as soon as a press could no longer land on it; pressed ones stay on the marked colour. */
+.wide-pips i.ok { border-color:var(--heard); background:var(--heard) }
+.wide-pips i.ok.now, .wide-pips i.on.now { border-color:var(--ink) }  /* the ring stays on the sentence playing, marked or not */
+
+/* Willow twigs (2.64): a filled, tapering shape instead of a stroke of one width; the front twigs
+   shade to the young-wood colour at the tip through their own gradient, set in willow.js */
+.w-twig { fill:var(--w-bark) }
+.w-back .w-twig { fill:var(--w-far) }
