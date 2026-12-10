@@ -70,15 +70,15 @@
 ### 先发现差距，再补上差距
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b98a66','edgeLabelBackground':'#fffaf5','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'15px'},'flowchart':{'nodeSpacing':28,'rankSpacing':42,'padding':14}}}%%
 flowchart LR
-    A[听真实语料] -->|跟不上就按空格| B[标记：精确到词的位置]
-    B --> C[盲听回放]
-    C --> D[打出听到的内容]
-    D --> E[逐词对照]
-    E --> F[没听出来的原因]
-    F --> G[从漏听处整理的笔记]
-    G -.->|复习| C
+    A(["听真实语料"]) -->|跟不上<br>按空格| B("标记<br>精确到词")
+    B --> C("盲听回放<br>打出听到的")
+    C --> D("逐词对照<br>找出原因")
+    D --> E("从漏听处<br>整理笔记")
+    E -.->|复习| C
+    classDef goal fill:#c8955f,stroke:#a8743f,color:#fffaf5;
+    class E goal;
 ```
 
 - <b>只标你自己察觉到的地方。</b>一个标记就是“我在这里跟丢了”。App存的是词的序号，所以记录是精确的。
@@ -89,13 +89,15 @@ flowchart LR
 ### 足够的输入，刚好在能力边缘
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b98a66','edgeLabelBackground':'#fffaf5','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'15px'},'flowchart':{'nodeSpacing':28,'rankSpacing':42,'padding':14}}}%%
 flowchart LR
-    S[一段45秒的小段] --> B1[盲听，<br>标记跟丢的句子]
-    B1 -->|有标记| R[看文本：<br>意思和生词]
-    R --> B2[再盲听]
+    S(["45秒的小段"]) --> B1("盲听<br>标记跟丢的句子")
+    B1 -->|有标记| R("看文本<br>意思和生词")
+    R --> B2("再盲听")
     B2 -->|仍有标记| R
-    B2 -->|一遍无标记| D[本段完成]
+    B2 -->|一遍无标记| D("本段完成")
+    classDef goal fill:#c8955f,stroke:#a8743f,color:#fffaf5;
+    class D goal;
 ```
 
 - <b>短到记得住，长到有分量。</b>每段30–60秒，总在句末结束；特别长的句子在从句处拆开。
@@ -105,15 +107,17 @@ flowchart LR
 ### 先练、听回自己、再延伸
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','edgeLabelBackground':'#fffaf5','fontSize':'14px'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b98a66','edgeLabelBackground':'#fffaf5','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'15px'},'flowchart':{'nodeSpacing':28,'rankSpacing':42,'padding':14}}}%%
 flowchart LR
-    Q[问题] --> H[选提示：<br>口语稿、提纲、关键词或不用]
-    H --> Rec[录音]
-    Rec --> T[本机转写]
-    Rec --> P[逐音素、逐词评分]
-    P --> W[单词专练]
-    T --> F[根据你说的内容追问]
-    F --> Rec
+    Q(["问题"]) --> H("选提示<br>口语稿到不用")
+    H --> Rec("录音")
+    Rec --> T("本机转写")
+    Rec --> P("逐音素、逐词评分")
+    T --> F("根据你说的内容追问")
+    P --> W("单词专练")
+    F -.->|再答| Rec
+    classDef goal fill:#c8955f,stroke:#a8743f,color:#fffaf5;
+    class F,W goal;
 ```
 
 - <b>为“说”而写的参考答案，</b>按短节拍分行，标出重音（`*word*`）、停顿（`/`）和语调（`↗ ↘`）。
@@ -139,29 +143,29 @@ flowchart LR
 ## 技术实现
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b4835e','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'14px'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fbefe4','primaryTextColor':'#3a2a1f','primaryBorderColor':'#c48a5c','lineColor':'#b98a66','edgeLabelBackground':'#fffaf5','clusterBkg':'#fffaf5','clusterBorder':'#e2c9b4','fontSize':'15px'},'flowchart':{'nodeSpacing':28,'rankSpacing':42,'padding':14}}}%%
 flowchart LR
-    subgraph Packs[内容包]
+    subgraph Packs["内容包"]
         direction TB
-        LP[library/] --- EP[extensive/] --- SP[scenarios/]
+        LP("library/") ~~~ EP("extensive/") ~~~ SP("scenarios/")
     end
-    subgraph Engines[JavaScript引擎]
+    subgraph Engines["JavaScript引擎"]
         direction TB
-        L[精听] --- E[泛听] --- S[口语] --- P[进度]
+        L("精听") ~~~ E("泛听") ~~~ S("口语")
     end
-    subgraph Shell[macOS外壳 · Objective-C]
+    subgraph Shell["macOS外壳"]
         direction TB
-        W[WKWebView] --- N[存储 · 录音 · 任务]
+        W("WKWebView") ~~~ N("存储 · 录音<br>分析任务")
     end
-    subgraph Analysis[分析脚本]
+    subgraph Analysis["分析脚本"]
         direction TB
-        A1[analyze.py] --- A2[listening_coach.py]
+        A1("analyze.py") ~~~ A2("listening_coach.py")
     end
-    Packs --> Engines --> Shell --> Analysis
-    A1 --> WC[whisper.cpp]
-    A1 --> LC[llama.cpp · Qwen2.5-1.5B]
-    A1 --> AZ[(Azure Speech)]
-    A2 --> LLM[(OpenAI或Anthropic)]
+    subgraph Models["模型"]
+        direction TB
+        M1("whisper.cpp<br>llama.cpp") ~~~ M2("Azure Speech") ~~~ M3("OpenAI或Anthropic")
+    end
+    Packs --> Engines --> Shell --> Analysis --> Models
 ```
 
 | 层 | 说明 |
