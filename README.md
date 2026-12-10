@@ -17,6 +17,7 @@
   <a href="#亮点">亮点</a> ·
   <a href="#技术实现">技术实现</a> ·
   <a href="#快速开始">快速开始</a> ·
+  <a href="#作者的话">作者的话</a> ·
   <a href="#english"><b>English</b></a>
 </p>
 
@@ -233,6 +234,26 @@ docs/                            安装说明、内容包格式、图片
 
 </details>
 
+## 作者的话
+
+这款工具最初只是做给自己用的，没想过公开。用了一段时间，我发现自己每天都想打开它练一会儿，于是觉得也许可以分享给有同样需要的朋友。
+
+做它的起因，是我在英语上长期的一个困扰。我的英语基础不算差：高中英语一直在140分以上，大学四级590多分、六级550多分，2022年申请硕士时考了雅思7.0和GMAT 700。但这些分数反映的主要是书面能力。后来到伦敦交换，真正置身英语环境，我才发现听和说都很吃力。
+
+很长一段时间我没有正视这个问题，甚至有些回避。直到最近几次需要用英语正式交流，我才意识到它绕不过去，开始回头审视这么多年的学习方式。
+
+从小学起就在学英语，为什么学了这么多年还是说不流利？我的看法是，学校教的更多是应试导向的“知识型英语”：老师讲知识点，我们记知识点。可语言本质上是日常的东西，在英语环境里，它本该是耳濡目染、自然习得的。我们缺的正是这部分练习：主动听出语言实际的样子，并让自己适应它。
+
+所以这款工具只做两件事：听和说。
+
+<b>听。</b>先精确找到自己的听力盲区：是哪个搭配、哪个词、哪种连读让我没听懂。精听针对最小的语言单位，一个词一个词地对照；泛听以句子和小段为单位，让大脑习惯处理成段的信息。
+
+<b>说。</b>接入了Microsoft Azure的发音评测，细到每一个音素。起步时可以围绕面试这类话题照着稿子读，系统指出发音、流利度、语调和停顿上的问题；熟练之后撤掉提示即兴表达，再通过转写和追问发现表达本身的问题。可以把它们理解成“精说”和“泛说”。
+
+读和写不是这款工具的重点。阅读是学校教育的强项，大家的基础普遍不错；写作在今天有AI可以高效辅助。所以我把精力都放在听说上：真正听懂别人，也能流利地说出来。
+
+项目已经开源，按说明文档配置自己的模型和API密钥就能用。后续我会持续更新，跟上新的技术能力，方向不变：帮助提高听说。希望它能切实帮到有类似困惑的朋友。
+
 ## 致谢
 
 离线语音与语言组件：[whisper.cpp](https://github.com/ggml-org/whisper.cpp)（MIT）、OpenAI Whisper base模型（MIT）、[llama.cpp](https://github.com/ggml-org/llama.cpp)（MIT）和[Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)（Apache-2.0）。许可证全文见`speaking/licenses/`。
@@ -313,6 +334,10 @@ The app is built around that loop. You bring the material, a podcast, an intervi
 4. **Build and install:** `bash mac/build.sh --open`
 
 Optional cloud keys (OpenAI, Anthropic, Azure Speech) go into the Keychain with the `security` commands shown above; without them the app still runs, and the cloud steps are skipped. Practice records, recordings and reviews stay on your Mac; audio goes to Azure, and sentence text to OpenAI or Anthropic, only when the matching key is present.
+
+### A note from the author
+
+I built this for myself and did not plan to publish it. My test scores were always fine (IELTS 7.0, GMAT 700), but they measure written English; on exchange in London I found that listening and speaking were hard work. School teaches English as knowledge to memorise, while a language is picked up by hearing it and using it every day, and that practice is what I was missing. So the app does two things only: it finds the exact words and linked sounds I fail to catch, and it lets me hear and measure my own speaking, first from a script and then without one. Reading and writing are left out on purpose. I use it every day, I will keep updating it, and I hope it helps people with the same problem.
 
 ### Credits
 
