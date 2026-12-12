@@ -34,6 +34,22 @@ For `coach`, take llama.cpp's `examples/simple` and change two things: read the 
 | `base-q5.bin` | OpenAI Whisper base, multilingual (MIT) | Download `ggml-base.bin` (whisper.cpp's `models/download-ggml-model.sh base`) and quantize it to Q5_1 with whisper.cpp's quantize tool: `quantize ggml-base.bin base-q5.bin q5_1` |
 | `coach.gguf` | [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF), Q4_K_M (Apache-2.0) | About 1.1 GB. Used for spoken rewrites and follow-up questions, on the CPU |
 
+`coach.gguf` may also live in `~/Library/Application Support/app.englishlearningstudio/models/`; the app looks there when the bundle has no copy. That is where users of the packaged app put it:
+
+```bash
+mkdir -p ~/Library/Application\ Support/app.englishlearningstudio/models && curl -L -o ~/Library/Application\ Support/app.englishlearningstudio/models/coach.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+```
+
+Without the model, recordings are still transcribed and can be played back; spoken rewrites are skipped and a follow-up request explains that the model is missing.
+
+## Sample media
+
+The audio and video of the sample packs are not in git (see [CONTENT-LICENSES.md](../CONTENT-LICENSES.md)). Download them into place with:
+
+```bash
+bash tools/fetch_media.sh
+```
+
 ## Optional cloud services
 
 Keys are read from the macOS Keychain at the moment of use. Store them once:
@@ -61,6 +77,14 @@ STUDIO_INSTALL_DIR=~/Applications bash mac/build.sh
 ```
 
 The script compiles a universal binary, compiles the layered app icon, checks every script, copies the engines and content packs into the bundle, signs it ad hoc, and swaps it in atomically. If the app is running it is asked to quit first, so it can save, and reopened afterwards.
+
+## Packaging a release
+
+```bash
+bash mac/package.sh
+```
+
+writes two archives into `dist/`: the app with the helpers, the Whisper model and the sample material inside (the follow-up model is left out because of its size), and `sample-media.zip` for `tools/fetch_media.sh`. The app is signed ad hoc and is not notarized, so people who download it clear the quarantine flag once, as the README describes.
 
 ## Where your data lives
 

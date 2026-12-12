@@ -12,7 +12,7 @@ Ids are lowercase words joined by hyphens. **Never change an id, and never inser
 
 Only use audio and video you have the right to use for personal study. Media files are ignored by git.
 
-The app needs at least one intensive-listening material and one speaking scenario to start. The repository ships the sample scenario `scenarios/self-introduction`.
+The app needs at least one intensive-listening material and one speaking scenario to start. The repository ships sample packs of every type: two NASA podcast episodes in `library/`, two short NASA videos in `extensive/` and three original scenarios in `scenarios/`. Their media files are fetched by `tools/fetch_media.sh`; sources and terms are in [CONTENT-LICENSES.md](../CONTENT-LICENSES.md).
 
 ---
 

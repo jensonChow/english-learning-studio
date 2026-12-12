@@ -179,9 +179,37 @@ flowchart LR
 
 ## 快速开始
 
+### 直接安装
+
+1. 到[Releases页面](../../releases/latest)下载最新的`English-Learning-Studio-x.y.z.zip`，解压后把App拖进“应用程序”文件夹。需要macOS 12或更高版本，Apple芯片和Intel都支持。
+2. App没有经过Apple公证，第一次打开前在终端里运行一次：
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/English Learning Studio.app"
+   ```
+
+   也可以先双击一次，再到“系统设置 → 隐私与安全性”里点“仍要打开”。
+3. 打开就能练。安装包自带两期NASA播客（精听）、两条NASA短片（泛听）和三个口语场景，本机转写模型也在里面。
+
+下面三样按需补上，不装也能用：
+
+| 想用的功能 | 需要什么 |
+| :-- | :-- |
+| <b>口&#8288;语&#8288;录&#8288;音&#8288;分&#8288;析</b> | Xcode命令行工具（`xcode-select --install`）。分析脚本用的是系统自带的Python，只用标准库。 |
+| <b>本&#8288;机&#8288;追&#8288;问</b> | 追问模型约1.1 GB，没有放进安装包。用下面的命令下载到用户目录，App会自动找到它。 |
+| <b>发&#8288;音&#8288;评&#8288;分&#8288;与&#8288;听&#8288;写&#8288;诊&#8288;断</b> | 自己的Azure Speech、OpenAI或Anthropic密钥，见下面“可选的云端密钥”。 |
+
+```bash
+mkdir -p ~/Library/Application\ Support/app.englishlearningstudio/models && curl -L -o ~/Library/Application\ Support/app.englishlearningstudio/models/coach.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+```
+
+示例素材的来源和使用条款见[CONTENT-LICENSES.md](CONTENT-LICENSES.md)。想换成自己的播客或视频，按[docs/content-packs.md](docs/content-packs.md)（英文）做一个内容包，再从源码构建。
+
+### 从源码构建
+
 1. <b>环境要求：</b>macOS 12或更高版本，以及Xcode命令行工具。
 2. <b>离线辅助程序和模型</b>放进`speaking/bin/`和`speaking/models/`，见[docs/setup.md](docs/setup.md)（英文）。
-3. <b>内容：</b>仓库只带一个口语示例场景，不含任何音频。请按[docs/content-packs.md](docs/content-packs.md)（英文）添加你有权使用的听力素材。
+3. <b>示例素材的音视频</b>不在git里，运行`bash tools/fetch_media.sh`下载（约90 MB）。
 4. <b>构建并安装：</b>
 
    ```bash
@@ -221,6 +249,8 @@ progress.js  willow.js           每日进度与柳枝
 mac/                             原生外壳、Info.plist、图标、构建脚本
 library/  extensive/  scenarios/ 内容包，每个一个文件夹
 tools/segment_extensive.py       生成泛听内容包
+tools/fetch_media.sh             下载示例素材的音视频
+mac/package.sh                   打出发布用的安装包
 docs/                            安装说明、内容包格式、图片
 ```
 
@@ -256,7 +286,7 @@ docs/                            安装说明、内容包格式、图片
 
 读和写不是这款工具的重点。阅读是学校教育的强项，大家的基础普遍不错；写作在今天有AI可以高效辅助。所以我把精力都放在听说上：真正听懂别人，也能流利地说出来。
 
-项目已经开源，按说明文档配置自己的模型和API密钥就能用。后续我会持续更新，跟上新的技术能力，方向不变：帮助提高听说。希望它能切实帮到有类似困惑的朋友。
+项目已经开源，下载安装包就能用；配置自己的模型和API密钥后，发音评分和听写诊断也能用上。后续我会持续更新，跟上新的技术能力，方向不变：帮助提高听说。希望它能切实帮到有类似困惑的朋友。
 
 ## 致谢
 
@@ -332,9 +362,15 @@ The app is built around that loop. You bring the material, a podcast, an intervi
 
 ### Getting started
 
+**Install the app.** Download the latest `English-Learning-Studio-x.y.z.zip` from the [Releases page](../../releases/latest), unzip it and drag the app into Applications (macOS 12 or later, Apple silicon or Intel). The app is not notarized, so before the first launch run `xattr -dr com.apple.quarantine "/Applications/English Learning Studio.app"` once, or double-click it and then choose *Open Anyway* in System Settings → Privacy & Security. It opens ready to use, with two NASA podcast episodes for intensive listening, two short NASA videos for extensive listening, three speaking scenarios and the on-device transcription model.
+
+Optional extras: speaking analysis needs the Xcode command line tools (`xcode-select --install`), because the analysis scripts run on the system Python; on-device follow-up questions need the 1.1 GB model, which the `curl` command above downloads into your user folder; scores and diagnosis need your own cloud keys. Sources and terms of the sample material are in [CONTENT-LICENSES.md](CONTENT-LICENSES.md).
+
+**Build from source.**
+
 1. **Requirements:** macOS 12 or later and the Xcode command line tools.
 2. **Offline helpers and models** go into `speaking/bin/` and `speaking/models/`. See [docs/setup.md](docs/setup.md).
-3. **Content:** the repository ships one sample speaking scenario and no audio. Add a listening material you have the right to use, following [docs/content-packs.md](docs/content-packs.md).
+3. **Sample media** is not in git: `bash tools/fetch_media.sh` downloads it (about 90 MB). To practise with your own material, follow [docs/content-packs.md](docs/content-packs.md).
 4. **Build and install:** `bash mac/build.sh --open`
 
 Optional cloud keys (OpenAI, Anthropic, Azure Speech) go into the Keychain with the `security` commands shown above; without them the app still runs, and the cloud steps are skipped. Practice records, recordings and reviews stay on your Mac; audio goes to Azure, and sentence text to OpenAI or Anthropic, only when the matching key is present.

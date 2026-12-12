@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BIN = ROOT / "bin" if (ROOT / "bin").is_dir() else ROOT.parents[2] / "MacOS"
 MODELS = ROOT / "models"
+# The follow-up model is about 1.1 GB, so the packaged app ships without it and looks for a copy the user downloaded.
+COACH_HOME = Path.home() / "Library/Application Support/app.englishlearningstudio/models"
 RATE = 16000
 FRAME = 320
 CHINESE = re.compile(r"[\u3400-\u9fff]")
@@ -28,6 +30,12 @@ def terminate(*_):
     raise SystemExit(1)
 
 signal.signal(signal.SIGTERM, terminate)
+
+def coach_model():
+    for folder in (MODELS, COACH_HOME):
+        if (folder / "coach.gguf").is_file():
+            return str(folder / "coach.gguf")
+    return None
 
 def run(args, payload=None):
     global child
@@ -150,7 +158,9 @@ def spoken_version(text):
         task="Rewrite this in spoken English, keeping the meaning: "+clean
     prompt=(f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{example}<|im_end|>\n"
             f"<|im_start|>assistant\n{answer}<|im_end|>\n<|im_start|>user\n{task}<|im_end|>\n<|im_start|>assistant\n")
-    version=run([str(BIN/"coach"),"-m",str(MODELS/"coach.gguf"),"-ngl","0","-n","110"],prompt.encode()).strip().strip('"')
+    model=coach_model()
+    if not model:return ""
+    version=run([str(BIN/"coach"),"-m",model,"-ngl","0","-n","110"],prompt.encode()).strip().strip('"')
     if not version or CHINESE.search(version) or len(version)>max(170,len(text)*5):return ""
     if set(re.findall(r"\d+(?:[.,]\d+)*",version))-set(re.findall(r"\d+(?:[.,]\d+)*",text)):
         return ""
@@ -381,7 +391,10 @@ def followup(path, question):
     prompt = (f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n"
               f"{background}Previous question: {previous_question}\nCandidate statements:\n{numbered}"
               "<|im_end|>\n<|im_start|>assistant\n")
-    response = run([str(BIN/"coach"), "-m", str(MODELS/"coach.gguf"), "-ngl", "0", "-n", "95"], prompt.encode())
+    model = coach_model()
+    if not model:
+        raise ValueError("还没有安装追问模型（约1.1 GB）。按项目说明下载后，追问就能在本机生成；转写和回听不受影响。")
+    response = run([str(BIN/"coach"), "-m", model, "-ngl", "0", "-n", "95"], prompt.encode())
     match = re.search(r"(\d+)\s*[|.:)-]\s*([^?\n]+\?)", response)
     index = int(match[1])-1 if match else -1
     valid_index = 0 <= index < len(rows)
@@ -404,7 +417,7 @@ def followup(path, question):
                    "specific noun from the answer in the question. Output only the English question.")
         retry = (f"<|im_start|>system\n{request}<|im_end|>\n<|im_start|>user\n"
                  f"Answer: {clean(anchor)}<|im_end|>\n<|im_start|>assistant\n")
-        output = run([str(BIN/"coach"), "-m", str(MODELS/"coach.gguf"), "-ngl", "0", "-n", "75"], retry.encode())
+        output = run([str(BIN/"coach"), "-m", model, "-ngl", "0", "-n", "75"], retry.encode())
         question_match = re.search(r"([^?\n]+\?)", output)
         candidate = question_match[1].strip(' "') if question_match else ""
     if not grounded(candidate):

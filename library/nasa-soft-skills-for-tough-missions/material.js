@@ -1,0 +1,52 @@
+'use strict';
+// Audio: NASA (public domain in the United States; see CONTENT-LICENSES.md). Word timings: automatic transcript.
+LISTENING_LIBRARY.register({
+  id:"nasa-soft-skills-for-tough-missions",
+  title:"Soft Skills for Tough Missions",
+  show:"Small Steps, Giant Leaps（NASA）第173期",
+  speaker:"Darius Yaghoubi",
+  kind:"播客",
+  media:'media.mp3',
+  mediaType:'audio',
+  duration:1020.970,
+  added:'2026-12-12',
+  transcript:'AssemblyAI自动听写；与NASA官方文稿一致的词段已标注',
+  links:[["节目页与官方文稿", "https://www.nasa.gov/podcasts/small-steps-giant-leaps/small-steps-giant-leaps-episode-173-soft-skills-for-tough-missions/"]],
+  fullNote:"含片头的订阅提示和片尾。",
+  chapters:[
+    ["精选", 93.457, 198.44, "四十个任务与可接受的风险", "听他怎么介绍自己的岗位，以及为什么有些任务明知可能失败也要做。留意lessons learned前后的因果。"],
+    ["精选", 198.44, 275.767, "听起来像科幻的任务", "听Europa Clipper和Dragonfly各去哪里，Dragonfly被形容成什么东西、有多大。"],
+    ["精选", 275.767, 371.159, "怎么对待风险", "听载人任务和Class D任务在风险上的做法差在哪，goalposts那一句在说什么时候定标准。"],
+    ["精选", 371.159, 475.879, "软技能几乎和技术一样重要", "听同一个结论对工程师和对经理为什么要换一种说法，以及他刚入行时是怎么交接工作的。"],
+    ["精选", 475.879, 593.408, "对方的背景和你不一样", "听生物学家的例子和争取经费的例子，tread lightly指的是哪件事。"],
+    ["精选", 879.321, 954.68, "NASA为什么做这些事", "听他怎么回答“为了什么”，return on investment那句给的时间是多少年。"],
+    ["拓展", 593.408, 772.985, "POGO振动是什么", "技术细节较多。听液体和结构的振动“对上”以后会怎样，名字为什么叫pogo。"],
+    ["拓展", 772.985, 879.321, "燃料晃动与带团队", "听重心为什么会变，以及他当组长时做的是哪一类工作。"]
+  ],
+  glossary:[
+    ["payload", "payload：有效载荷，航天器上搭载的仪器或货物"],
+    ["uncrewed", "uncrewed：无人的"],
+    ["crewed", "crewed：载人的"],
+    ["flagship", "flagship mission：旗舰任务"],
+    ["octocopter", "octocopter：八旋翼飞行器"],
+    ["leeway", "leeway：回旋余地"],
+    ["scrutiny", "scrutiny：严格审查"],
+    ["goalposts", "move the goalposts：中途改标准"],
+    ["stakeholder", "stakeholder：利益相关方"],
+    ["propellant", "propellant：推进剂"],
+    ["oscillation", "oscillation：振荡"],
+    ["slosh", "slosh：（液体）晃动"],
+    ["center of gravity", "center of gravity：重心"],
+    ["trajectory", "trajectory：飞行轨迹"],
+    ["thrust", "thrust：推力"],
+    ["mitigate", "mitigate：减轻、缓解"],
+    ["nominal", "nominal：（航天用语）正常、符合预期"],
+    ["pogo", "POGO：火箭的纵向耦合振动，名字来自弹簧单高跷pogo stick"],
+    ["gnc", "GNC：guidance, navigation and control，制导、导航与控制"],
+    ["return on investment", "return on investment：投资回报"],
+    ["europa", "Europa：木卫二"],
+    ["titan", "Titan：土卫六"],
+    ["sls", "SLS：Space Launch System，太空发射系统火箭"],
+    ["oxidizer", "oxidizer：氧化剂"]
+  ]
+});
